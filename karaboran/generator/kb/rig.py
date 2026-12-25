@@ -192,12 +192,13 @@ class Rig:
         p, A, sx = self.p, self.A, SX[s]
         k = s[0]
         g = lambda n: A(p[f'{n}_{k}'])
-        foot = self.foot0[s] + np.stack([g('foot_x') * sx, g('foot_y'), g('foot_z')], -1)
-        heel, fyaw = g('heel'), g('foot_yaw') * sx
+        c = lambda n: g(n) + A(p[n])                                      # side value + common value
+        foot = self.foot0[s] + np.stack([c('foot_x') * sx, c('foot_y'), c('foot_z')], -1)
+        heel, fyaw = c('heel'), c('foot_yaw') * sx
         air = np.clip(g('air') + A(p['air']), 0, 1)
         hi = self.idx['Hips']; ti = self.idx[f'{s}_Thigh']
         H = self.X[hi] + mv(self.R[hi], self.off[ti])
-        meta = 46.5 + g('meta') - heel * 0.62                             # lean of the metatarsus from vertical
+        meta = 46.5 + c('meta') - heel * 0.62                             # lean of the metatarsus from vertical
         yaw0 = fyaw + A(p['body_yaw']) * 0.0
         F = Eul(0, yaw0, 0)
         v = np.where((heel >= 0)[:, None], np.array((0, -4.0, -27.0)), np.array((0, -14.0, 20.0)))
@@ -264,7 +265,7 @@ class Rig:
         W = WING_FOLD
         put('Upper', lp(U0[0], W['U'][0], fu) + tw, lp(U0[1], W['U'][1], fu) + sw, lp(U0[2], W['U'][2], fu) + flap)
         put('Forearm', lp(F0[0], W['F'][0], ff) + g('twist2'), lp(F0[1], W['F'][1], ff) + g('elbow'), lp(F0[2], W['F'][2], ff) + g('flap2'))
-        put('Hand', lp(H0[0], W['H'][0], fh) + g('twist3'), lp(H0[1], W['H'][1], fh) + g('wrist'), lp(H0[2], W['H'][2], fh) + g('flap3'))
+        put('Hand', lp(H0[0], W['H'][0], fh) + g('twist3'), lp(H0[1], W['H'][1], fh) + g('wrist'), lp(H0[2], W['H'][2], fh) + 0.55 * g('flap3'))
         put('Thumb', 0, lp(0, W['T'][1], fh) + g('thumb'), 0)
         spread = g('spread'); bil = g('billow'); flut = g('flutter'); ph = A(p['flutter_phase'])
         ya = []
@@ -272,29 +273,52 @@ class Rig:
             y0, b0 = r(f'Finger_{i + 1}A')[1], r(f'Finger_{i + 1}B')[1]
             y = lp(y0, W['f'][i], fg) + spread * (1.5 - i) * -0.0 - spread * i / 3 * 10 + g('fingers')
             yb = lp(b0, W['b'][i], fg)
-            put(f'Finger_{i + 1}A', 0, y, g('flap4') * (1 - 0.10 * i))
-            put(f'Finger_{i + 1}B', 0, yb + g('tip_yaw'), g('flap5') * (1 - 0.10 * i))
+            put(f'Finger_{i + 1}A', 0, y, (g('flap4') + 0.50 * g('flap3')) * (1.0, 0.74, 0.45, 0.12)[i])   # the bend fans out over the fingers, finger 4 stays with the arm
+            put(f'Finger_{i + 1}B', 0, yb + g('tip_yaw'), g('flap5') * (1.0, 0.82, 0.62, 0.40)[i])
             ya.append((y, y0))
         put('Finger_1C', 0, r('Finger_1C')[1], g('flap5') * 0.7)
         sc = lambda n, v: self.scl.__setitem__((slice(None), self.idx[base + n], 2), v)
         for i in range(3):
             now = np.clip(ya[i][0] - ya[i + 1][0], 2.0, 60); rest = ya[i][1] - ya[i + 1][1]
             q = np.tan(now * D2R / 2) / math.tan(rest * D2R / 2)
-            sc(f'Membrane_{i + 1}A', np.sin(now * D2R) / math.sin(rest * D2R)); sc(f'Membrane_{i + 1}F', q); sc(f'Membrane_{i + 1}R', q)
+            sc(f'Membrane_{i + 1}A', np.sin(now * D2R) / math.sin(rest * D2R)); kq = 1 + 0.45 * es(0.05, 0.9); sc(f'Membrane_{i + 1}F', q * kq); sc(f'Membrane_{i + 1}R', q * kq)
             wob = flut * np.sin(ph - i * 1.3 - (0.6 if s == 'Left' else 0))
             put(f'Membrane_{i + 1}F', -bil - wob, 0, 0); put(f'Membrane_{i + 1}R', bil + wob, 0, 0); put(f'Membrane_{i + 1}A', -0.35 * bil, 0, 0)
         # the sheet behind the forearm collapses, swings under the arm and hangs down when folded
         turn = es(0.30, 0.86)
         i0 = r('Membrane_Arm_Edge')[1]; i1 = r('Membrane_Body_Edge')[1]
         wob = flut * np.sin(ph - 4.2 - (0.6 if s == 'Left' else 0))
-        put('Membrane_Arm', -0.8 * bil - 0.6 * wob - 172 * turn, 0, 0); put('Membrane_Arm_Edge', -0.6 * bil - 1.6 * wob + 10 * turn, i0, 0)
+        put('Membrane_Arm', -0.8 * bil - 0.6 * wob + 158 * turn + 0.11 * g('flap3') * (1 - turn), 0, 0); put('Membrane_Arm_Edge', -0.6 * bil - 1.6 * wob + 10 * turn, i0, 0)
         sc('Membrane_Arm', 1 - 0.80 * np.sin(np.pi * np.clip(f1 / 0.98, 0, 1)) ** 2 - 0.42 * es(0.6, 1.0)); sc('Membrane_Arm_Edge', 1 - 0.45 * es(0.1, 0.9))
+        # when the wrist closes, finger 4 swings inwards: the trailing arm sheet narrows with it instead of poking out behind
+        hand = lp(H0[1], W['H'][1], fh) + g('wrist'); wc = np.clip((H0[1] - hand) / 34.0, 0, 1.15) * (1 - es(0.5, 0.9))
+        self.scl[:, self.idx[base + 'Membrane_Arm_Edge'], 0] = 1 - 0.18 * wc * wc * (3 - 2 * np.clip(wc, 0, 1))
         wob = flut * np.sin(ph - 5.4 - (0.6 if s == 'Left' else 0))
         put('Membrane_Body', -0.6 * bil - 0.5 * wob, 0, 0); put('Membrane_Body_Edge', -0.6 * bil - 1.6 * wob, i1, 0)
         sc('Membrane_Body', 1 - 0.52 * es(0.05, 0.9)); sc('Membrane_Body_Edge', 1 - 0.55 * es(0.05, 0.9))
         for b in self.m.bones:
             if b.name.startswith(base): self.world(b.name)
         self.wing_floor(s, base, sx)
+        self.arm_skin(base, sx, es(0.06, 0.34))
+        i, j = self.idx[base + 'Membrane_Elbow'], self.idx[base + 'Forearm']     # the gusset stays in the forearm's plane, hinged on the elbow line
+        self.rot[:, i, 2] = self.rot[:, j, 2]; self.scl[:, i, 0] = 1 - 0.98 * es(0.42, 0.80); self.scl[:, i, 2] = 1 - 0.7 * es(0.5, 0.9); self.world(base + 'Membrane_Elbow')
+
+    def arm_skin(self, base, sx, w):
+        """Half-folded wing: aim the two sheets behind the forearm at finger 4 (knuckle, then tip), so the skin
+        follows the bone instead of swinging through the back. w = 0 on the open wing, 1 once folding is under way."""
+        if w.max() <= 0: return
+        X, R = self.X, self.R; ix = lambda n: self.idx[base + n]; F, B4, A, E = ix('Forearm'), ix('Finger_4B'), ix('Membrane_Arm'), ix('Membrane_Arm_Edge')
+        # finger 4 always passes the forearm on its outer side, so the sheet turns 0 -> +90 -> +158 and never the other way round
+        side = lambda y, z: (lambda a: np.where(a < -90, a + 360, a))(-np.degrees(np.arctan2(y, z)))
+        R0 = self.W0[:, :3, :3]; r0 = R0[F].T @ (self.P0[B4] - self.P0[F]); mix = lambda i, ax, v: self.rot[:, i, ax] * (1 - w) + v * w
+        q = mv(T_(R[F]), X[B4] - X[F]); y, z = q[:, 1] - r0[1], q[:, 2]
+        self.rot[:, A, 0] = mix(A, 0, side(y, z)); k = np.maximum(np.hypot(y, z) / r0[2], 0.05)
+        self.scl[:, A, 2] = self.scl[:, A, 2] * (1 - w) + k * w; self.world(base + 'Membrane_Arm'); k = self.scl[:, A, 2]
+        P = X[A] + mv(R[A], self.off[E] * np.stack([np.ones_like(k), np.ones_like(k), k], -1)); T = X[B4] + R[B4][:, :, 0] * 111.0 * sx
+        t = mv(T_(R[A]), T - P); t[:, 2] /= k; Ry = Eul(0, self.rest[E, 1], 0); t = mv(np.swapaxes(np.broadcast_to(Ry, (self.T, 3, 3)), 1, 2), t)
+        T0 = self.P0[B4] + R0[B4][:, 0] * 111.0 * sx; t0 = Ry.T @ (R0[A].T @ (T0 - self.P0[E]))
+        self.rot[:, E, 0] = mix(E, 0, np.clip(-np.degrees(np.arctan2(t[:, 1] - t0[1], np.maximum(t[:, 2], 1.0))), -75, 75))
+        self.scl[:, E, 2] = self.scl[:, E, 2] * (1 - w) + np.clip(np.hypot(t[:, 1] - t0[1], t[:, 2]) / t0[2], 0.35, 1.6) * w; self.world(base + 'Membrane_Arm_Edge')
 
     def wing_floor(self, s, base, sx):
         """Lift the arm chain just enough to keep every finger tip above the ground."""
@@ -312,7 +336,7 @@ class Rig:
                 need = np.maximum(need, np.degrees(np.arctan2(d, r)))
             add = np.clip(need * fl * 0.85, 0, 75 - tot); tot += add
             if add.max() < 0.05: break
-            for i, w in ((U, 0.62), (F, 0.22), (H, 0.22)): self.rot[:, i, 2] += add * w * sx
+            for i, w in ((U, 0.70), (F, 0.26), (H, 0.10)): self.rot[:, i, 2] += add * w * sx
             for n in chain: self.world(base + n)
         for b in self.m.bones:
             if b.name.startswith(base): self.world(b.name)
@@ -361,17 +385,26 @@ class Rig:
         w = np.clip(g('stiff'), 0, 1)[:, None]
         P, Y = P * (1 - w) + tp * w, Y * (1 - w) + ty * w
         B = Eul(A(p['body_pitch']) * p.get('neck_follow', 0.35), A(p['body_yaw']) * 0.8, A(p['body_roll']) * p.get('neck_roll', 0.35))
-        pos = X0.copy(); L = shape.NECK_L; hh = {'Center': 37.0, 'Right': 35.0, 'Left': 20.0}[n]
+        L = shape.NECK_L; hh = {'Center': 37.0, 'Right': 35.0, 'Left': 20.0}[n]; lim = 25.0
+
+        def rest_on_floor(P, k, pos):
+            """Necks lie down on the ground instead of sinking into it."""
+            t = k / (N - 1); q = (B @ Eul(0, Y[:, k], 0) @ Eul(P[:, k], 0, 0))[:, :, 2] * -L
+            rad = 31 - 8 * t; rad = rad if k < N - 3 else rad + max(0, hh - 21) * (k - (N - 4)) / 3
+            low = np.logaddexp(0, (rad + 15 * np.clip(-q[:, 1] / L, 0, 1) - (pos[:, 1] + q[:, 1])) / 3.0) * 3.0 * self.floor
+            P[:, k] = P[:, k] + np.degrees(np.clip(low / L, 0, 1.6))
+            return pos - (B @ Eul(0, Y[:, k], 0) @ Eul(P[:, k], 0, 0))[:, :, 2] * L
+        for k in range(1, N + 1): Y[:, k] = np.clip(Y[:, k], Y[:, k - 1] - lim * (1.9 if k == N else 1), Y[:, k - 1] + lim * (1.9 if k == N else 1))
+        for _ in range(3):
+            pos = X0.copy()
+            if self.floor.max() > 0:
+                for k in range(N): pos = rest_on_floor(P, k, pos)
+            for k in range(N - 2, -1, -1): P[:, k] = np.maximum(P[:, k], P[:, k + 1] - lim)          # start the bend earlier ...
+            for k in range(1, N): P[:, k] = np.clip(P[:, k], P[:, k - 1] - lim, P[:, k - 1] + lim)   # ... and spread it over several joints
+        P[:, N] = np.clip(P[:, N], P[:, N - 1] - 52, P[:, N - 1] + 52)
         for k in range(N):
             t = k / (N - 1)
-            if self.floor.max() > 0:                                      # necks lie down on the ground instead of sinking into it
-                q = (B @ Eul(0, Y[:, k], 0) @ Eul(P[:, k], 0, 0))[:, :, 2] * -L
-                rad = 31 - 8 * t; rad = rad if k < N - 3 else rad + max(0, hh - 21) * (k - (N - 4)) / 3
-                low = np.logaddexp(0, (rad + 15 * np.clip(-q[:, 1] / L, 0, 1) - (pos[:, 1] + q[:, 1])) / 3.0) * 3.0 * self.floor
-                P[:, k] = P[:, k] + np.degrees(np.clip(low / L, 0, 1.6))
-            Rw = B @ Eul(0, Y[:, k], 0) @ Eul(P[:, k], 0, 0) @ Eul(0, 0, hr * t ** 2 * 0.7)
-            self.from_world(f'{n}_Neck_{k + 1:02d}', Rw)
-            pos = pos - Rw[:, :, 2] * L
+            self.from_world(f'{n}_Neck_{k + 1:02d}', B @ Eul(0, Y[:, k], 0) @ Eul(P[:, k], 0, 0) @ Eul(0, 0, hr * t ** 2 * 0.7))
         self.from_world(f'{n}_Head', B @ Eul(0, Y[:, N], 0) @ Eul(P[:, N], 0, 0) @ Eul(0, 0, hr))
         sh = g('shake')
         if np.abs(sh).max() > 0:                                          # roar tremor, whole cycles per clip so loops stay closed
@@ -419,7 +452,7 @@ class Rig:
             for i, (yaw, L) in enumerate(shape.HIP_SAIL):
                 w = self.rest[self.idx[f'Right_Hip_Sail_{i + 1}']]
                 y = (-79 - 4 * i) + (yaw - (-79 - 4 * i)) * op
-                roll = (-9 - 3 * i) * (1 - op) + (w[2] + 0.20 * fl + 4) * op
+                roll = (-9 - 3 * i) * (1 - op) + (w[2] + 0.20 * fl + 11) * op
                 j = self.idx[f'{s}_Hip_Sail_{i + 1}']
                 self.rot[:, j, 0] = 16 * (1 - op); self.rot[:, j, 1] = y * sx; self.rot[:, j, 2] = roll * sx
 
@@ -457,7 +490,7 @@ class Rig:
                     Rw = B @ Eul(0, Y[:, k], 0) @ Eul(P[:, k] - np.degrees(up), 0, 0)
                 self.from_world(f'{sd}_Tail_{k + 1:02d}', Rw)
                 pos = pos + Rw[:, :, 2] * shape.TAIL_L
-            self.addrot(f'{sd}_Tail_Tip', (q('tip_pitch'), q('tip_yaw') * (sx if sd == 'Left' else 1), 0))
+            self.addrot(f'{sd}_Tail_Tip', (q('tip_pitch'), q('tip_yaw') * (sx if sd == 'Left' else 1), q('tip_roll')))
 
 
 def fk_batch(model, rot, pos, scl):

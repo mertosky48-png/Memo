@@ -88,7 +88,14 @@ def torso(m, hips, spine, chest):
     c.box('hump_top', (-27, 54, -72), (27, 72, 6), 'scale', rot=(-7, 0, 0))
     c.box('ribcage_side_r', (35, -40, -84), (62, 36, 6), 'scale', sym=True, rot=(0, -7, 8))
     c.box('pectoral_r', (7, -56, -104), (54, -4, -40), 'scale', sym=True, rot=(-8, -10, 10))
-    c.box('pectoral_plate_r', (14, -60, -100), (52, -42, -58), 'plate', sym=True, rot=(-4, -12, 12))
+    # breastplate: overlapping scutes laid out on the tilted front face of the pectorals
+    pr, pp = euler((-8, -10, 10)), np.array((30.5, -30, -72.0))
+    for col, (x, turn, w0) in enumerate(((31, -5, 24), (50, -30, 22))):
+        for row in range(3):
+            q = np.array((x - row * 1.5, -13 - row * 17.5, -106.5 + col * 4.5 + row * 0.8))
+            c.cbox(f'breast_scute_{col * 3 + row + 1}_r', pp + pr @ (q - pp), (w0 - row * 1.5, 22, 7), 'plate', sym=True,
+                   rot=to_euler(pr @ euler((11, turn, 0))), uvkey=f'breast{col}{row}')
+    c.box('pectoral_under_r', (15, -61, -98), (50, -46, -60), 'plate', sym=True, rot=(-6, -12, 12))
     c.box('sternum', (-18, -63, -66), (18, -45, 10), 'belly', rot=(3, 0, 0))
     for i, z in enumerate((-4, -31, -58)):
         c.box(f'rib_plate_{i + 1}_r', (56, -30 + i * 3, z - 15), (68, 22 + i * 3, z + 12), 'plate', sym=True, rot=(4, 9, 14), uvkey=f'rib{i}')
@@ -150,7 +157,7 @@ def mane(m, chest):
     def tuft(b, i, a, tilt, w, h, rad, z, at):
         s, c = math.sin(math.radians(a)), math.cos(math.radians(a))
         p = np.array((rad[0] * s, 4 + rad[1] * c, z)) - at
-        b.box(f'mane_{i + 1}', (p[0] - w / 2, p[1], p[2]), (p[0] + w / 2, p[1] + h, p[2]), 'mane', rot=(tilt, 0, -a), piv=p, faces='n',
+        b.box(f'mane_{i + 1}', (p[0] - w / 2, p[1], p[2]), (p[0] + w / 2, p[1] + h, p[2]), 'mane', rot=(tilt * 0.42, 0, -a), piv=p, faces='n',
               uvkey=f'mane{i % 3}', dens=0.9)
     at = np.array((0, 40, -70.0)); top = m.bone('Mane_Top', chest, at)
     rows = [(0, 58, 60, 84, -52), (26, 60, 58, 82, -52), (-26, 60, 58, 82, -52), (13, 40, 54, 66, -72), (-13, 40, 54, 66, -72), (38, 42, 50, 62, -72), (-38, 42, 50, 62, -72)]
@@ -180,7 +187,7 @@ def neck(m, chest, side):
         b.box('neck_belly', (-w * 0.35, -h / 2 - 4, -L + 2), (w * 0.35, -h / 2 + 5, 3), 'belly', rot=(-7, 0, 0), uvkey=f'nbelly{k // 2}')
         top = h / 2 + 2
         if side == 'Center':                                # tall leaning blades
-            s = lerp(1.25, 0.62, t)
+            s = lerp(1.25, 0.62, t) * (1.15 if k % 2 else 1.0)
             b.curve('neck_blade', [(0, top - 3, -10), (0, top + 15 * s, -4), (0, top + 25 * s, 8)], [5.2 * s, 3.6 * s, 1.4], 'spire',
                     depths=[15 * s, 10 * s, 2.6], over=1, uvkey=f'nblade{k // 3}')
         elif side == 'Right':                               # twin stub thorns
@@ -218,9 +225,9 @@ def head_center(m, b):
     b.box('cheek_r', (14, -15, -38), (28, 12, -3), 'headscale', sym=True, rot=(0, -9, 0), dens=D)
     b.box('cheek_plate_r', (25, -9, -30), (31, 12, 4), 'headplate', sym=True, rot=(6, -14, 6), dens=D)
     b.box('brow_r', (7, 14, -60), (23, 23, -22), 'headplate', sym=True, rot=(-9, -13, -12), dens=D)
-    b.box('eye_r', (18.6, 6.5, -47), (22.6, 13.5, -35), 'eye', sym=True, rot=(-8, -11, 0), faces='neu', uvkey='eyeC', dens=1.8, meta={'eye': 'C'})
+    b.box('eye_r', (17.6, 5.0, -51), (25.0, 13.5, -36), 'eye', sym=True, rot=(-8, -11, 0), faces='neu', uvkey='eyeC', dens=1.8, meta={'eye': 'C'})
     b.box('snout_1', (-18, -5, -72), (18, 14, -40), 'headscale', dens=D)
-    b.box('snout_2', (-14.5, -5, -94), (14.5, 10, -70), 'headscale', dens=D)
+    b.box('snout_2', (-14.5, -5.5, -94), (14.5, 10, -70), 'headscale', dens=D)
     b.box('snout_tip', (-11.5, -6, -106), (11.5, 7, -92), 'headplate', dens=D)
     b.box('snout_ridge', (-7, 8, -99), (7, 17, -48), 'headplate', rot=(-10, 0, 0), dens=D)
     b.box('nostril_r', (5, 5, -104), (11, 10, -94), 'headplate', sym=True, rot=(-12, -10, 0), dens=D)
@@ -258,13 +265,13 @@ def head_right(m, b):
     b.box('cranium', (-25, -10, -40), (25, 26, 6), 'headscale', dens=D)
     b.box('brow_slab', (-27, 18, -56), (27, 31, -8), 'headplate', rot=(-11, 0, 0), dens=D)
     b.box('brow_edge_r', (10, 14, -60), (28, 23, -38), 'headplate', sym=True, rot=(-6, -16, -14), dens=D)
-    b.box('eye_r', (21, 6, -45), (25.4, 12, -34), 'eye', sym=True, rot=(-10, -12, 0), faces='neu', uvkey='eyeR', dens=1.8, meta={'eye': 'R'})
+    b.box('eye_r', (20.5, 5.0, -50), (29.0, 13.0, -35), 'eye', sym=True, rot=(-10, -12, 0), faces='neu', uvkey='eyeR', dens=1.8, meta={'eye': 'R'})
     b.box('cheek_r', (17, -14, -36), (32, 14, 0), 'headscale', sym=True, rot=(0, -8, 0), dens=D)
     b.box('snout_1', (-22, -7, -68), (22, 15, -36), 'headscale', dens=D)
     b.box('snout_2', (-18, -7, -84), (18, 11, -64), 'headplate', dens=D)
     b.box('snout_top', (-13, 8, -80), (13, 20, -44), 'headplate', rot=(-8, 0, 0), dens=D)
     b.box('nostril_r', (6, 4, -88), (14, 11, -80), 'headplate', sym=True, rot=(-10, -10, 0), dens=D)
-    b.box('palate', (-16, -10, -80), (16, -7, -32), 'mouth', faces='d', dens=D)
+    b.box('palate', (-16, -10.5, -80), (16, -7, -32), 'mouth', faces='d', dens=D)
     b.box('lip_r', (16, -13, -84), (23, -3, -34), 'headplate', sym=True, rot=(0, -4, 0), dens=D)
     teeth(b, 'tooth_up', [16.5, 17.5, 18.5, 19.5, 20], -11, [-80, -71, -62, -53, -44], [8, 6.5, 9, 7, 6], 5)
     b.curve('nose_horn', [(0, 12, -72), (0, 30, -80), (0, 48, -80), (0, 60, -72)], [15, 11, 7, 1.8], 'horn', depths=[18, 13, 8, 2], over=1.6, uvkey='hornN', dens=1.2)
@@ -303,7 +310,8 @@ def head_left(m, b):
     b.box('palate', (-7, -7.4, -116), (7, -6, -30), 'mouth', faces='d', dens=D)
     teeth(b, 'tooth_up', [6.8, 7.4, 8, 8.6, 9.2, 9.8, 10.4], -6, [-110, -100, -90, -80, -70, -60, -50], [8, 6, 7.5, 6, 7, 5.5, 5], 3.4, key='needle')
     # resonator crest (hollow tube with glowing slits)
-    b.curve('crest', [(0, 16, -26), (0, 34, -8), (0, 46, 18), (0, 50, 46), (0, 46, 70)], [13, 13.5, 13, 11, 6], 'crest', depths=[17, 16, 15, 12, 6], over=2.4, uvkey='crestL', dens=1.3)
+    b.curve('crest', [(0, 16, -26), (0, 34, -8), (0, 46, 18), (0, 50, 46), (0, 46, 70)], [13.6, 12.8, 11.8, 9.8, 5.6], 'crest', depths=[17, 16, 15, 12, 6], over=2.4, uvkey='crestL', dens=1.3)
+    b.curve('temple_horn_r', [(9, 17, -14), (17, 29, 2), (22, 38, 22), (21, 43, 44), (16, 45, 62)], [8, 6.8, 5.2, 3.6, 1.4], 'horn', over=1.2, uvkey='hornL', sym=True, dens=1.2)
     for s, sx in (('Right', 1), ('Left', -1)):
         e = m.bone(f'Left_Head_Ear_{s}', b, (15 * sx, 9, -4), (0, 0, 0))
         tips = [(30, 40, 26), (44, 22, 38), (46, 0, 42), (36, -18, 36)]
@@ -323,7 +331,7 @@ def head_left(m, b):
     j.box('gum', (-6.4, -1.2, -98), (6.4, -0.2, -18), 'mouth', faces='u', dens=D)
     j.box('tongue_1', (-3.4, -0.8, -72), (3.4, 1.2, -14), 'tongue', dens=D)
     teeth(j, 'tooth_low', [6, 6.6, 7.4, 8, 8.8, 9.4], -1, [-93, -83, -73, -63, -53, -43], [7.5, 6, 7, 5.5, 6.5, 5], 3.2, down=False, key='needle')
-    m.bone('left_mouth_fx', b, (0, -8, -120))
+    m.bone('left_mouth_fx', b, (0, -9, -131))
 
 
 def earfin(e, name, a, c, sx, i):
@@ -353,16 +361,17 @@ def leg(m, hips):
     t.box('thigh_plate_1', (24, -14, -28), (35, 28, 30), 'plate', rot=(0, 5, 9))
     t.box('thigh_plate_2', (22, -47, -27), (32, -6, 25), 'plate', rot=(0, 5, 5))
     t.box('thigh_plate_3', (18, -77, -23), (28, -38, 19), 'plate', rot=(0, 5, 2))
-    t.box('quad_plate', (-14, -70, -50), (14, -18, -40), 'plate', rot=(-9, 0, 0))
+    for i, (w, y1, y0, z) in enumerate(((17.5, -1, -29, -50.5), (15, -23, -52, -48.5), (12, -46, -74, -45.5))):
+        t.box(f'quad_scute_{i + 1}', (-w, y0, z), (w, y1, z + 9), 'plate', rot=(-3, 0, 0), uvkey=f'quadsc{i}')
     s = m.bone('Right_Shin', t, (0, -98, 0), (-94, 0, 0))
     s.box('knee', (-19, -17, -22), (19, 17, 20), 'scale')
     s.box('knee_plate', (-17, -20, -30), (17, 16, -18), 'plate', rot=(8, 0, 0))
     s.curve('knee_spike', [(0, 4, -27), (0, 14, -40), (0, 28, -47)], [13, 8, 2], 'horn', over=1.2, uvkey='kneespike')
     s.box('calf', (-17, -64, -13), (17, -4, 27), 'scale', rot=(4, 0, 0))
-    s.box('shin_lower', (-12.5, -102, -10), (12.5, -52, 13), 'scale')
+    s.box('shin_lower', (-12.5, -102, -10), (12.5, -52, 10.5), 'scale')
     s.box('shin_plate', (-13, -84, -19), (13, -14, -9), 'plate', rot=(-4, 0, 0))
     a = m.bone('Right_Ankle', s, (0, -98, 0), (98.5, 0, 0))
-    a.box('ankle_joint', (-14.5, -14, -15), (14.5, 14, 15), 'scale')
+    a.box('ankle_joint', (-14.5, -16, -15), (14.5, 16, 15), 'scale')
     a.box('metatarsus', (-13, -70, -13), (13, -6, 13), 'scale')
     a.box('metatarsus_plate', (-11, -62, -18), (11, -8, -10), 'plate')
     a.curve('heel_spur', [(0, -6, 10), (0, 2, 24), (0, 14, 34)], [10, 7, 2], 'horn', over=1, uvkey='spur')
@@ -370,7 +379,7 @@ def leg(m, hips):
     f.box('foot_pad', (-21, -14.5, -28), (21, 9, 22), 'scale')
     f.box('foot_plate', (-15, 5, -27), (15, 13, 10), 'plate', rot=(-9, 0, 0))
     for i, (x, z, ya, L) in enumerate(((15, -24, -21, 0.92), (0, -27, 0, 1.06), (-15, -24, 21, 0.92))):
-        q = m.bone(f'Right_Toe_{i + 1}', f, (x, -4, z), (0, ya, 0))
+        q = m.bone(f'Right_Toe_{i + 1}', f, (x, -4 + (0.35 if i == 1 else 0), z), (0, ya, 0))
         toe(q, L, f'toe{0 if i == 1 else 1}')
     q = m.bone('Right_Toe_4', f, (0, -5, 19), (0, 180, 0))
     toe(q, 0.58, 'toe4')
@@ -378,8 +387,8 @@ def leg(m, hips):
 
 
 def toe(b, L, key):
-    b.box('toe_base', (-8.5, -10.5, -30 * L), (8.5, 7, 5), 'scale', uvkey=key + 'a')
-    b.box('toe_end', (-7.5, -10.5, -54 * L), (7.5, 4, -26 * L), 'scale', uvkey=key + 'b')
+    b.box('toe_base', (-8.5, -10.1, -30 * L), (8.5, 7, 5), 'scale', uvkey=key + 'a')
+    b.box('toe_end', (-7.5, -9.6, -54 * L), (7.5, 4, -26 * L), 'scale', uvkey=key + 'b')
     b.box('toe_plate', (-6, 3, -48 * L), (6, 8.5, -4), 'plate', rot=(-7, 0, 0), uvkey=key + 'p')
     b.curve('claw', [(0, 0, -50 * L), (0, 3, -66 * L), (0, -2, -80 * L), (0, -10, -90 * L)], [11 * L + 1, 8.6 * L + 1, 5.6 * L + .8, 1.8], 'claw',
             depths=[12 * L + 1, 9.5 * L + 1, 6 * L + .8, 2], over=1.2, uvkey=key + 'c')
@@ -424,13 +433,13 @@ def wing(m, chest):
     r = m.bone('Right_Wing_Root', chest, (59, 31, -36), (-38, 0, 0))
     r.box('shoulder_mass', (-20, -28, -32), (32, 25, 32), 'scale', rot=(0, 0, 8))
     r.box('scapula', (-32, 10, -24), (18, 32, 42), 'scale', rot=(8, -8, -12))
-    r.box('pauldron_1', (-8, 20, -32), (38, 34, 30), 'plate', rot=(0, 0, -16))
+    r.box('pauldron_1', (-8, 20, -33.4), (38, 34, 30.6), 'plate', rot=(0, 0, -16))
     r.box('pauldron_2', (18, 6, -34), (45, 22, 31), 'plate', rot=(0, 0, -36))
     r.curve('pauldron_spike', [(16, 28, -12), (25, 46, -17), (30, 68, -8)], [15, 9.4, 2.2], 'horn', over=1.2, uvkey='pspike')
     u = m.bone('Right_Wing_Upper', r, (20, 0, 0), (0, -22, 14))
     u.box('humerus_1', (-4, -19, -19), (68, 18, 21), 'scale')
     u.box('humerus_2', (54, -14, -14), (126, 14, 14), 'scale')
-    u.box('biceps', (16, -14, -28), (84, 11, -9), 'scale', rot=(0, 3, 0))
+    u.box('biceps', (16, -14.7, -28), (84, 11, -9), 'scale', rot=(0, 3, 0))
     u.box('humerus_plate_1', (14, 13, -17), (62, 23, 16), 'plate', rot=(0, 0, -5))
     u.box('humerus_plate_2', (56, 10, -13), (106, 19, 12), 'plate', rot=(0, 0, -4))
     f = m.bone('Right_Wing_Forearm', u, (118, 0, 0), (0, 50, -9))
@@ -438,13 +447,13 @@ def wing(m, chest):
     f.curve('elbow_spike', [(-6, 4, 8), (-22, 12, 20), (-38, 24, 26)], [13, 8.6, 2], 'horn', over=1.2, uvkey='espike')
     f.box('radius', (6, -9, -14), (146, 10, 1), 'scale')
     f.box('ulna', (4, -8, 1), (120, 8, 14), 'scale', rot=(0, 3, 0))
-    f.box('forearm_plate_1', (14, 5, -18), (74, 14, 1), 'plate', rot=(0, 0, -2))
-    f.box('forearm_plate_2', (70, 4, -17), (138, 12, 0), 'plate', rot=(0, 0, -2))
+    f.box('forearm_plate_1', (14, 5, -18.7), (74, 14, 1.7), 'plate', rot=(0, 0, -2))
+    f.box('forearm_plate_2', (70, 4, -17.6), (138, 12, 2.3), 'plate', rot=(0, 0, -2))
     for i, x in enumerate((34, 68, 102)):
         f.curve(f'edge_spike_{i + 1}', [(x, 2, -13), (x + 7, 5, -26), (x + 19, 9, -35)], [10, 6.6, 1.8], 'horn', over=0.8, uvkey='edgespike')
     h = m.bone('Right_Wing_Hand', f, (148, 0, 0), (0, -25, -5))
     h.box('wrist', (-14, -12, -14), (15, 12, 15), 'scale')
-    h.box('palm', (4, -9, -12), (29, 10, 15), 'plate')
+    h.box('palm', (4, -9, -12), (29, 10.6, 16.4), 'plate')
     t = m.bone('Right_Wing_Thumb', h, (6, 4, -10), (0, 0, 0))
     t.curve('thumb', [(0, 0, 2), (4, 6, -14), (10, 8, -30)], [11, 9, 8], 'scale', over=1, uvkey='thumb')
     t.curve('thumb_claw', [(10, 8, -28), (15, 6, -44), (17, -2, -58), (15, -13, -67)], [10, 7.6, 5, 1.8], 'claw', over=1, uvkey='thumbclaw')
@@ -476,7 +485,7 @@ def membranes(m, u, f, FU, FF, FH, fb):
     meta.poly  : region of the sheet in wing-plane coordinates
     meta.frame : local -> wing-plane transform, so the painter can draw one seamless wing.
     """
-    H = FH.o
+    H = FH.o; m.edge_frames = {}
     E, E1, E2 = FU.out((118, 0)), FU.out((118, 104)), FU.out((118, 206))
     B0, B1, B2 = np.array((-4., 14.)), np.array((-10., 104.)), np.array((-4., 196.))
     J4 = fb[3]['fA'].out((112, 0)); T4 = fb[3]['T']
@@ -506,19 +515,23 @@ def membranes(m, u, f, FU, FF, FH, fb):
         A = m.bone(f'Right_Wing_Membrane_{s + 1}A', a['A'])
         panel(A, a['fA'], 'membrane_inner', [a['W'], a['J'], b['J'], b['W']], f'mA{s}')
         F = m.bone(f'Right_Wing_Membrane_{s + 1}F', a['B'])
-        panel(F, a['fB'], 'membrane_front', [a['J'], a['T'], *edges[s][1:5], M0], f'mF{s}')
+        panel(F, a['fB'], 'membrane_front', [a['J'], a['T'], *edges[s][1:5], M0], f'mF{s}', y=0.4)
         R = m.bone(f'Right_Wing_Membrane_{s + 1}R', b['B'])
-        panel(R, b['fB'], 'membrane_rear', [b['J'], M0, *edges[s][4:-1], b['T']], f'mR{s}')
+        panel(R, b['fB'], 'membrane_rear', [b['J'], M0, *edges[s][4:-1], b['T']], f'mR{s}', y=0.4)
 
     def pair(bone, fr, tag, y, near, c, d, far, k1, k2):
         """Arm membranes: a sheet hinged on the arm plus a trailing sheet hinged on its far edge."""
         q = m.bone(f'Right_Wing_Membrane_{tag}', bone, (0, y, 0))
         panel(q, fr, 'membrane_near', near, k1)
         v = d - c; f2 = Frame(c, math.degrees(math.atan2(-v[1], v[0]))); lp = fr.loc(c)
+        m.edge_frames[f'Membrane_{tag}_Edge'] = f2
         e = m.bone(f'Right_Wing_Membrane_{tag}_Edge', q, (lp[0], 0, lp[1]), (0, f2.yaw - fr.yaw, 0))
-        panel(e, f2, 'membrane_edge', far, k2)
+        panel(e, f2, 'membrane_edge', far, k2, y=-0.4)
     pair(f, FF, 'Arm', -2, [E, fb[3]['W'], J4, E1], E1, J4, [E1, J4, *c4], 'mArm', 'mArmE')
     pair(u, FU, 'Body', -4, [B0, FU.out((6, 0)), E, E1, B1], B1, E1, [B1, E1, *c5], 'mBody', 'mBodyE')
+    # gusset: fills the wedge that opens behind the elbow when the forearm swings forward on the upstroke
+    fr = Frame(E, FU.yaw); q = m.bone('Right_Wing_Membrane_Elbow', u, (118, -3.2, 0), (0, 0, -9)); m.edge_frames['Membrane_Elbow'] = fr
+    panel(q, fr, 'membrane_gusset', [E, fr.out((0, 232)), *(fr.out((232 * math.sin(a), 232 * math.cos(a))) for a in (0.24, 0.48, 0.73))], 'mGus', grow=2.0)
     L = LE
     panel(u, FU, 'membrane_lead_1', [np.array((14., -26.)), L, E, FU.out((6, 0))], 'mPro1', y=2)
     panel(f, FF, 'membrane_lead_2', [L, FF.out((64, -34)), FH.out((-8, -8)), E], 'mPro2', y=2)

@@ -78,7 +78,7 @@ def bake(rig, name, fn, length, loop, timeline=(), only=None, ground=True, detai
         if only is not None and not only(b.name): continue
         ch = {}
         for key, v, tol, dec, base in (('rotation', d[:, i] * (-1, -1, 1), min(1.6, max(0.16, detail * 4.2 / rig.reach[i] * 57.3)), 2, 0.0),
-                                       ('position', pos[:, i] * (-1, 1, 1), 0.8 * detail, 2, 0.0), ('scale', scl[:, i], 0.026 * detail, 3, 1.0)):
+                                       ('position', pos[:, i] * (-1, 1, 1), 0.8 * detail, 2, 0.0), ('scale', scl[:, i], 0.04 * max(detail, 0.7), 3, 1.0)):
             v = np.array(v)
             if np.abs(v - base).max() < {'rotation': 0.06, 'position': 0.05, 'scale': 0.004}[key]:
                 if only is not None and key == 'rotation': ch[key] = [(0.0, (0, 0, 0))]

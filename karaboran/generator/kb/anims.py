@@ -143,7 +143,7 @@ def idle(t):
     return p
 
 
-def gait(p, t, T, A, duty, lift, off=36.0, top=52.0, toe=-12.0, fold=26.0):
+def gait(p, t, T, A, duty, lift, off=36.0, top=52.0, toe=-12.0, fold=26.0, track=16.0):
     for k, ph in (('R', 0.0), ('L', 0.5)):
         u = (t / T + ph) % 1.0
         u = np.where(np.isclose(u, 1.0), 0.0, u)
@@ -155,13 +155,13 @@ def gait(p, t, T, A, duty, lift, off=36.0, top=52.0, toe=-12.0, fold=26.0):
         p[f'heel_{k}'] = np.where(st, off * ramp(u, duty * 0.70, duty) , PchipInterpolator([0, 0.22, 0.62, 0.86, 1.0], [off, top, 10, toe, 0])(q))
         p[f'toe_{k}'] = np.where(st, 0, 16 * np.sin(np.pi * q) ** 2)
         p[f'meta_{k}'] = np.where(st, 0, (0.62 * np.maximum(p[f'heel_{k}'], 0) + fold) * np.sin(np.pi * np.clip(q, 0, 1)) ** 1.0)   # the metatarsus lies back while the foot swings
-        p[f'foot_x_{k}'] = np.where(st, 0, 5 * np.sin(np.pi * q))
+        p[f'foot_x_{k}'] = -track + np.where(st, 0, 0.35 * track * np.sin(np.pi * q))
 
 
 @anim('walk', 3.0, 'loop', [(0.0, ev('footstep', 'right_foot_fx') + shake(0.35, 0.35)), (1.5, ev('footstep', 'left_foot_fx') + shake(0.35, 0.35))], detail=0.7)
 def walk(t):
     T = 3.0; p = stand(); gait(p, t, T, 62, 0.64, 40); u = t / T; c = lambda n, ph: np.cos(TAU * n * (u - ph))
-    p.add(body_x=11 * c(1, 0.32), body_roll=2.6 * c(1, 0.32), body_y=-9 - 7.5 * c(2, 0.055), body_pitch=-1.5 + 1.4 * c(2, 0.02), hips_yaw=5.5 * c(1, 0), hips_roll=1.6 * c(1, 0.32),
+    p.add(body_x=20 * c(1, 0.32), body_roll=3.4 * c(1, 0.32), body_y=-9 - 7.5 * c(2, 0.055), body_pitch=-1.5 + 1.4 * c(2, 0.02), hips_yaw=5.5 * c(1, 0), hips_roll=2.6 * c(1, 0.32),
           spine_yaw=-3 * c(1, 0.02), chest_yaw=-5 * c(1, 0.05), chest_roll=-2 * c(1, 0.36), chest_pitch=1.3 * c(2, 0.12), breath=S(t, T, 0.7))
     p.add(flap=2.6 * c(2, 0.17), root_roll=2.2 * c(2, 0.12), sweep=2 * c(1, 0.1), fold=-0.02)
     setv(p, 'np', '', (-5, -8, -6, 0)); p['nclose'] = 0.10
@@ -191,16 +191,16 @@ def run(t):
 
 def lie():
     """Lying on the ground: leader straight ahead, the side necks curled outwards, wings as a blanket."""
-    p = Pose(fold=1.0, body_y=-126.0, body_z=6.0, body_pitch=-9.0, foot_z=-30.0, foot_x=20.0, meta=35.0, knee_out=36.0, flap=13.0, sweep=-2.0, ears_L=-0.7)
-    setv(p, 'np', 'C', (-44, -96, -104, -30)); setv(p, 'ny', 'C', (4, 14, 4, -22)); p.add(head_yaw_C=-26.0, head_pitch_C=9.0)
-    setv(p, 'np', 'R', (-40, -112, -118, -40)); setv(p, 'ny', 'R', (-4, -18, -50, -100)); p.add(head_yaw_R=-124.0, head_pitch_R=13.0)
-    setv(p, 'np', 'L', (-30, -98, -108, -28)); setv(p, 'ny', 'L', (2, 12, 34, 74)); p.add(head_yaw_L=92.0, head_pitch_L=8.0, head_roll_L=-6.0)
+    p = Pose(fold=1.0, body_y=-126.0, body_z=6.0, body_pitch=-9.0, foot_z=-30.0, foot_x=20.0, meta=28.0, knee_out=36.0, flap=13.0, sweep=-2.0, ears_L=-0.7)
+    setv(p, 'np', 'C', (-44, -96, -104, -30)); setv(p, 'ny', 'C', (4, 14, 4, -22)); p.add(head_yaw_C=-26.0, head_pitch_C=-4.0)
+    setv(p, 'np', 'R', (-40, -112, -118, -40)); setv(p, 'ny', 'R', (-4, -18, -50, -100)); p.add(head_yaw_R=-124.0, head_pitch_R=-1.0)
+    setv(p, 'np', 'L', (-30, -98, -108, -28)); setv(p, 'ny', 'L', (2, 12, 34, 74)); p.add(head_yaw_L=92.0, head_pitch_L=-3.0, head_roll_L=-6.0)
     p['tr_pitch'] = 2.0; setv(p, 'tp', '', (8, 6, 12, 30)); setv(p, 'ty', '', (10, 34, 62, 88))
     p['tclose'] = 0.1
     return p
 
 
-@anim('sleep', 8.0, 'loop')
+@anim('sleep', 8.0, 'loop', [(0.0, glow('normal', 0.12, 1.5))])
 def sleep(t):
     T = 8.0; p = lie(); b = S(t, T, 1, 2)
     p.add(breath=2.0 * b, chest_pitch=0.9 * b, body_y=1.3 * b, flap=2.0 * S(t, T, 1, 2, -0.5), core=0.4 * b, ears_L=KL(t, T, (0, 0), (5.0, 0), (5.25, 0.8), (5.6, 0), (7, 0)))
@@ -209,7 +209,7 @@ def sleep(t):
     return p
 
 
-@anim('wake_up', 6.5, 'once', [(3.4, shake(0.5, 0.5) + ev('footstep', 'right_foot_fx')), (5.0, ev('wind', 'chest_fx', 6))], detail=0.75)
+@anim('wake_up', 6.5, 'once', [(0.4, glow('normal', 1.0, 0.8)), (3.4, shake(0.5, 0.5) + ev('footstep', 'right_foot_fx')), (5.0, ev('wind', 'chest_fx', 6))], detail=0.75)
 def wake_up(t):
     a, b = lie(), stand()
     p = blend(a, b, ramp(t, 2.3, 4.6))
@@ -314,10 +314,10 @@ def death(t):
     p = Pose(fold=1.0); r = hump(t, 0.0, 0.5, 1.1, 1.8); f = ramp(t, 2.6, 4.05) ** 1.5; dn = f
     p.add(body_pitch=K(t, (0, 0), (0.5, 12), (1.6, -5), (2.5, 5), (4.05, -14), (4.35, -11), (5, -12)), body_roll=K(t, (0, 0), (0.8, -5), (1.7, 7), (2.6, -3), (4.05, 11), (4.5, 9), (5, 9.5)),
           body_y=K(t, (0, 0), (0.5, 4), (1.3, -22), (2.0, -12), (2.6, -34), (4.05, -136), (4.28, -128), (4.6, -134), (9, -135)), body_x=K(t, (0, 0), (1.0, 12), (1.9, -10), (2.7, 6), (4.05, 20), (9, 20)), body_z=K(t, (0, 0), (1.2, 14), (2.6, 4), (4.05, -26), (9, -28)))
-    p.add(foot_z_R=K(t, (1.9, 0), (2.5, 34), (3.2, 34), (4.05, 10)), foot_y_R=20 * hump(t, 1.9, 2.15, 2.25, 2.5), foot_x_R=44 * f, foot_x_L=40 * f, foot_z_L=-40 * f, foot_z=-14 * f, meta=34 * f, knee_out=60 * ramp(t, 2.3, 3.9))
+    p.add(foot_z_R=K(t, (1.9, 0), (2.5, 34), (3.2, 34), (4.05, 10)), foot_y_R=20 * hump(t, 1.9, 2.15, 2.25, 2.5), foot_x_R=44 * f, foot_x_L=40 * f, foot_z_L=-40 * f, foot_z=-14 * f, meta=27 * f, knee_out=60 * ramp(t, 2.3, 3.9))
     p['fold'] = K(t, (0, 1), (0.6, 0.35), (1.6, 0.62), (2.6, 0.42), (4.05, 0.05), (5.0, 0.10), (9, 0.10))
-    fl = K(t, (0, 0), (0.6, 20), (1.6, -8), (2.7, 30), (3.7, 40), (4.12, -8), (4.5, -3), (5.2, -6), (9, -6))
-    p.add(flap_R=fl - 3 * f, flap_L=fl + 5 * f, flap2=-5 * f, flap3=-3 * f + hit(t, 4.1, 5, 2, 4), sweep=-10 * f, flutter=4 * hump(t, 3.0, 3.7, 3.9, 4.8), flutter_phase=t * 8, mane=r - 0.4 * f, ring=0.8 * r - 0.35 * f, core_open=0.8 * r, core=r)
+    fl = K(t, (0, 0), (0.6, 20), (1.6, -8), (2.7, 30), (3.7, 40), (4.3, -40), (4.62, -31), (5.1, -46), (9, -48))
+    p.add(flap_R=fl - 3 * f, flap_L=fl + 5 * f, flap2=-9 * f, flap3=-9 * f + hit(t, 4.25, 6, 2, 4), sweep=-10 * f, flutter=4 * hump(t, 3.0, 3.7, 3.9, 4.8), flutter_phase=t * 8, mane=r - 0.4 * f, ring=0.8 * r - 0.35 * f, core_open=0.8 * r, core=r)
     drop = dict(L=(3.7, 4.75), R=(4.2, 5.2), C=(4.6, 6.3))
     pose = dict(C=((-46, -104, -108, -34), (2, 8, 14, 24), 30, 9, -9), R=((-24, -86, -90, -20), (-6, -14, -20, -34), -44, 13, 10), L=((-28, -96, -108, -30), (6, 14, 22, 36), 46, 8, -12))
     for k, (a, b) in drop.items():
@@ -349,7 +349,7 @@ FL, HV = 2.5, 2.0
 def flight_pose(t, T=FL):
     p = fly(); flaps(p, t, T, up=46, down=-32, bob=13); u = t / T
     p.add(body_pitch=1.8 * np.cos(TAU * u - 0.6), chest_pitch=2.0 * np.cos(TAU * u - 1.1), breath=S(t, T, 0.8), flutter=1.6, flutter_phase=TAU * 3 * u, thigh=2 * np.cos(TAU * u - 1.4), shin=3 * np.cos(TAU * u - 2.0), footp=5 * np.cos(TAU * u - 2.4))
-    for i, k in enumerate(ALL): p.add(**{f'nwave_{k}': 2.8, f'nphase_{k}': TAU * u + 1.8 + i * 0.5, f'nsway_{k}': 2.2, f'nswayph_{k}': TAU * u + i * 2.0, f'head_pitch_{k}': 2 * np.cos(TAU * u - 2.4 - i * 0.4)})
+    for i, k in enumerate(ALL): p.add(**{f'nwave_{k}': (4.5, 7.0, 8.0)[i], f'nphase_{k}': TAU * u + 1.8 + i * 2.1, f'nsway_{k}': (2.5, 5.0, 6.0)[i], f'nswayph_{k}': TAU * u + i * 2.0, f'head_pitch_{k}': (3, 5, 6)[i] * np.cos(TAU * u - 2.4 - i * 2.1)})
     p.add(ears_L=-0.6, twave=5, tphase=TAU * u - 0.9, tsway=4.5, tswayph_R=TAU * u, tswayph_L=TAU * u + 1.6)
     return p
 
@@ -357,7 +357,7 @@ def flight_pose(t, T=FL):
 def hover_pose(t, T=HV):
     p = hov(); flaps(p, t, T, up=44, down=-38, bob=17, sweep=19, twist=17, tuck=1.15); u = t / T
     p.add(body_pitch=2.2 * np.cos(TAU * u - 0.5), chest_pitch=2.4 * np.cos(TAU * u - 1.0), breath=S(t, T, 0.8), body_z=5 * np.cos(TAU * u), flutter=1.8, flutter_phase=TAU * 3 * u, thigh=4 * np.cos(TAU * u - 1.5), shin=-5 * np.cos(TAU * u - 1.9), ankle=4 * np.cos(TAU * u - 2.3), footp=6 * np.cos(TAU * u - 2.6))
-    for i, k in enumerate(ALL): p.add(**{f'nwave_{k}': 2.8, f'nphase_{k}': TAU * u + 1.4 + i * 0.6, f'nsway_{k}': 2.6, f'nswayph_{k}': TAU * u + i * 2.0, f'head_pitch_{k}': 2 * np.cos(TAU * u - 2.2 - i * 0.4)})
+    for i, k in enumerate(ALL): p.add(**{f'nwave_{k}': (4.5, 7.0, 8.0)[i], f'nphase_{k}': TAU * u + 1.4 + i * 2.1, f'nsway_{k}': (3.0, 5.0, 6.0)[i], f'nswayph_{k}': TAU * u + i * 2.0, f'head_pitch_{k}': (3, 5, 6)[i] * np.cos(TAU * u - 2.2 - i * 2.1)})
     p.add(twave=6, tphase=TAU * u - 0.6, tsway=6, tswayph_R=TAU * u, tswayph_L=TAU * u + 1.9)
     return p
 
@@ -368,7 +368,9 @@ WIND = lambda a: ev('wing_beat', 'left_wing_fx', a) + ev('wing_beat', 'right_win
 @anim('takeoff', 4.5, 'once', [(1.42, ev('launch', 'ground_impact_fx') + shake(1.8, 0.9) + shock(18) + knock(14, 1.3) + WIND(1.6)), (3.05, WIND(1.0) + shake(0.5, 0.4))], ground=False, detail=0.7)
 def takeoff(t):
     a = stand(); b = flight_pose(np.zeros_like(t)); p = blend(a, b, ramp(t, 2.2, 4.5))
-    p['air'] = ramp(t, 1.55, 2.25); p['fold'] = K(t, (0, 1), (0.25, 0.98), (0.95, 0.0), (4.5, 0)); p['floor'] = 1 - ramp(t, 1.40, 2.1)
+    p['air'] = ramp(t, 1.55, 2.05); p['fold'] = K(t, (0, 1), (0.25, 0.98), (0.95, 0.0), (4.5, 0)); p['floor'] = 1 - ramp(t, 1.40, 2.1)
+    h = hov()
+    for n in ('thigh', 'shin', 'ankle', 'footp', 'toe', 'splay'): p[n] = h[n] + (b[n] - h[n]) * ramp(t, 2.2, 4.0)
     q = 1 - ramp(t, 2.2, 4.5)
     # crouch -> hold -> explode upwards
     p.add(body_y=K(t, (0, 0), (0.85, -64), (1.14, -68), (1.36, -20), (1.58, 48), (2.1, 30), (2.7, 6), (4.5, 0)), body_pitch=K(t, (0, 0), (0.9, -9), (1.14, -10), (1.6, 17), (2.4, 16), (3.4, 4), (4.5, 0)), body_z=K(t, (0, 0), (1.0, 12), (1.6, -12), (3, 0)),
@@ -392,7 +394,7 @@ def flight(t):
 
 @anim('fast_flight', 1.5, 'loop', [(0.35, WIND(1.2))], ground=False)
 def fast_flight(t):
-    T = 1.5; u = t / T; p = fly(-31); flaps(p, t, T, up=40, down=-34, bob=10, tuck=1.5, sweep=11, twist=12)
+    T = 1.5; u = t / T; p = fly(-31); flaps(p, t, T, up=40, down=-34, bob=10, tuck=1.2, sweep=11, twist=12)
     p.add(sweep=-9, elbow=6, wrist=-8, body_pitch=2.2 * np.cos(TAU * u - 0.6), chest_pitch=2 * np.cos(TAU * u - 1.1), thigh=-8, shin=-4, nclose=0.22, breath=S(t, T, 0.9), flutter=2.4, flutter_phase=TAU * 3 * u)
     setv(p, 'np', '', (-6, -12, -10, 2))
     for i, k in enumerate(ALL): p.add(**{f'nwave_{k}': 2.4, f'nphase_{k}': TAU * u + 1.8 + i * 0.5, f'nsway_{k}': 1.6, f'nswayph_{k}': TAU * u + i * 2.0, f'head_pitch_{k}': 4 + 2 * np.cos(TAU * u - 2.4), f'jaw_{k}': (3, 14, 4)[i] + 3 * np.cos(TAU * u - i)})
@@ -426,9 +428,9 @@ def ascend(t):
 
 def dive_pose(t, T=2.0):
     u = t / T; p = fly(-58); p.update(fold=0.36, neck_follow=0.0, tail_follow=0.0)
-    p.add(splay=3, flap=-34 + 1.6 * np.sin(TAU * 2 * u), flap2=4, flap3=5 + 1.8 * np.sin(TAU * 2 * u - 1), sweep=-22, twist=3, thigh=-14, shin=-10, nclose=0.52, flutter=5.0, flutter_phase=TAU * 4 * u, billow=4, body_roll=S(t, T, 2.4), body_y=S(t, T, 3, 2), breath=S(t, T, 0.5))
+    p.add(splay=3, flap=-34 + 1.6 * np.sin(TAU * 2 * u), flap2=4, flap3=5 + 1.8 * np.sin(TAU * 2 * u - 1), sweep=-22, twist=3, thigh=-14, shin=-10, nclose=0.36, flutter=5.0, flutter_phase=TAU * 4 * u, billow=4, body_roll=S(t, T, 2.4), body_y=S(t, T, 3, 2), breath=S(t, T, 0.5))
     for k in ALL: setv(p, 'np', k, ((-36, -46, -44, -36) if k == 'C' else (-28, -34, -38, -30))); p.add(**{f'head_pitch_{k}': -26 + S(t, T, 1.2, 2, ord(k)), f'jaw_{k}': 6 + S(t, T, 3, 2, ord(k))})
-    p.add(ears_L=-1.3, twave=4, tphase=TAU * 2 * u, tsway=4, tswayph_R=TAU * u, tswayph_L=TAU * u + 1.6, tclose=0.22); setv(p, 'tp', '', (-26, -24, -26, -24)); p['tr_pitch'] = -46
+    p.add(ears_L=-1.3, twave=4, tphase=TAU * 2 * u, tsway=4, tswayph_R=TAU * u, tswayph_L=TAU * u + 1.6, tclose=0.10); setv(p, 'tp', '', (-26, -24, -26, -24)); p['tr_pitch'] = -46
     return p
 
 
@@ -487,6 +489,7 @@ def landing(t):
     lag = lambda d: K(t - d, *kv); base0 = 48 * 0 + 1
     p['flap'] = 40 * lag(0) + K(t, (0, 6), (2.6, 10), (3.6, 0)); p['flap2'] = 14 * lag(0.10); p['flap3'] = 17 * lag(0.17); p['flap4'] = 7 * lag(0.23); p['flap5'] = 10 * lag(0.30)
     p['sweep'] = 26 * w + 6 * lag(0.2) * fl; p['twist'] = 18 * w - 6 * lag(0.25) * fl; p['billow'] = 13 * hump(t, 0.2, 0.5, 0.6, 1.0) + 15 * hump(t, 1.3, 1.6, 1.8, 2.3); p['elbow'] = 24 * hump(t, 0.75, 1.0, 1.02, 1.25) * 1.0; p['wrist'] = -30 * hump(t, 0.75, 1.0, 1.02, 1.25); p['root_roll'] = 4 * lag(0.05); p['fingers'] = 0
+    for n in ('flap', 'flap2', 'flap3', 'flap4', 'flap5', 'sweep', 'twist', 'billow', 'elbow', 'wrist', 'root_roll', 'fingers', 'flutter'): p[n] = a[n] + (p[n] - a[n]) * ramp(t, 0, 0.4)   # leave the flight pose exactly
     # legs swing forward, toes spread, then take the whole weight
     g = hump(t, 0.5, 1.5, 1.85, 2.2)
     p.add(thigh=92 * g, shin=2 * g, ankle=18 * g, footp=60 * g, toe=-30 * g, toe_spread=2.0 * g)
@@ -549,16 +552,20 @@ def coil(p, k, w, trem=0.0):
 
 
 def aim(p, k, w):
-    setv(p, 'np', k, AIM[k], w); p.add(**{f'head_pitch_{k}': 5 * w, f'jaw_{k}': 46 * w})
+    setv(p, 'np', k, AIM[k], w); p.add(**{f'head_pitch_{k}': {'C': -11, 'R': -7, 'L': -10}[k] * w, f'jaw_{k}': 46 * w})
     if k == 'L': p.add(ears_L=1.1 * w)
 
 
-def head_set(k):
-    nm, O = FULL[k], only_head(k); m = MOUTH[k]; s = SIGN[k]
+def head_set(k, air=False):
+    """Clips that only move one head. The _air set starts from the flight pose of the necks."""
+    nm, O = FULL[k], only_head(k); m = MOUTH[k]; s = SIGN[k]; X = '_air' if air else ''; base = fly if air else stand; CH = f'charge_{nm}'
 
-    @anim(f'{nm}_look', 5.0, 'once', only=O, detail=0.35)
+    @anim(f'{nm}_idle{X}', FL if air else 8.0, 'loop', only=O, detail=0.5)
+    def head_idle(t): return flight_pose(t) if air else idle(t)
+
+    @anim(f'{nm}_look{X}', 5.0, 'once', only=O, detail=0.35)
     def look(t):
-        p = stand(); T = 5.0
+        p = base(); T = 5.0
         kv = {'C': ((0.9, 24, 6, 0), (1.9, 26, 4, 0), (3.0, -24, 2, 0), (4.0, -22, 8, 0)), 'R': ((0.5, -30, -10, 5), (1.6, -26, -14, 0), (2.0, 14, 8, -4), (3.1, 10, 4, 0), (3.5, -38, 12, 6), (4.3, -30, 6, 0)),
               'L': ((0.8, 24, 22, 18), (1.7, 32, 16, -16), (2.6, 10, -24, 20), (3.5, 0, -28, -16), (4.2, 26, 8, 10))}[k]
         kv = [(0, 0, 0, 0), *kv, (T, 0, 0, 0)]
@@ -568,51 +575,52 @@ def head_set(k):
         if k == 'R': p.add(jaw_R=K(t, (0.4, 0), (0.7, 18), (1.7, 8), (2.2, 0), (3.4, 4), (3.7, 24), (4.6, 0)))
         return p
 
-    @anim(f'{nm}_roar', 3.0, 'once', [(0.62, ev('roar', m, {'C': 1.0, 'R': 0.9, 'L': 1.15}[k]) + shake(0.6, 1.3))], only=O, detail=0.35)
+    @anim(f'{nm}_roar{X}', 3.0, 'once', [(0.62, ev('roar', m, {'C': 1.0, 'R': 0.9, 'L': 1.15}[k]) + shake(0.6, 1.3))], only=O, detail=0.35)
     def roar(t):
-        p = stand(); i, r = hump(t, 0.05, 0.5, 0.55, 0.75), hump(t, 0.55, 0.8, 2.0, 2.7)
+        p = base(); i, r = hump(t, 0.05, 0.5, 0.55, 0.75), hump(t, 0.55, 0.8, 2.0, 2.7)
         setv(p, 'np', k, (8, 18, 8, -16), i); setv(p, 'np', k, (-10, -12, 4, 14), r)
         p.add(**{f'jaw_{k}': 6 * i + 52 * r, f'head_pitch_{k}': -10 * i + 20 * r, f'head_yaw_{k}': 12 * s * r, f'shake_{k}': 1.7 * r, f'nsway_{k}': 2.4 * r, f'nswayph_{k}': t * 5})
         if k == 'L': p.add(ears_L=1.5 * r)
         return p
 
-    @anim(f'{nm}_bite', 1.5, 'once', [(0.52, ev('bite', m, 1.0))], only=O, detail=0.35)
+    @anim(f'{nm}_bite{X}', 1.5, 'once', [(0.52, ev('bite', m, 1.0))], only=O, detail=0.35)
     def bite(t):
-        p = stand(); i, r = hump(t, 0.0, 0.34, 0.36, 0.50), hump(t, 0.36, 0.54, 0.62, 1.35)
+        p = base(); i, r = hump(t, 0.0, 0.34, 0.36, 0.50), hump(t, 0.36, 0.54, 0.62, 1.35)
         setv(p, 'np', k, (16, 30, 6, -30), i); setv(p, 'np', k, ((-24, -58, -58, -12) if k == 'C' else (-14, -46, -52, -10)), r); setv(p, 'ny', k, (0, -14 * s, -22 * s, -10 * s), r)
         p.add(**{f'jaw_{k}': K(t, (0, 0), (0.34, 48), (0.48, 56), (0.54, 0), (0.60, 7), (0.7, 0), (1.5, 0)), f'head_pitch_{k}': -6 * i - 22 * r, f'head_yaw_{k}': -6 * s * r, f'head_roll_{k}': K(t, (0.52, 0), (0.64, 14), (0.78, -13), (0.92, 7), (1.1, 0))})
         return p
 
-    @anim(f'storm_beam_{nm}_charge', 2.0, 'hold', [(0.0, ev('charge_start', m) + glow('charge', 1.0, 1.8))], only=O, detail=0.5)
+    @anim(f'storm_beam_{nm}_charge{X}', 2.0, 'hold', [(0.0, ev('charge_start', m) + glow(CH, 1.0, 1.8))], only=O, detail=0.5)
     def charge(t):
-        p = stand(); w = ramp(t, 0.0, 1.5); coil(p, k, w, 0.9 * ramp(t, 0.8, 2.0) * (1 - ramp(t, 1.85, 2.0)))
+        p = base(); w = ramp(t, 0.0, 1.5); coil(p, k, w, 0.9 * ramp(t, 0.8, 2.0) * (1 - ramp(t, 1.85, 2.0)))
         p.add(**{f'bulge_{k}': 0.13 * hump(t, 0.1, 0.4, 1.7, 2.0), f'bulge_at_{k}': (((t - 0.1) / 0.95) % 1.0) * 17 - 2})
         return p
 
-    @anim(f'storm_beam_{nm}_open', 0.5, 'hold', [(0.30, ev('beam_ready', m))], only=O, detail=0.35)
+    @anim(f'storm_beam_{nm}_open{X}', 0.5, 'hold', [(0.30, ev('beam_ready', m))], only=O, detail=0.35)
     def opn(t):
-        p = stand(); w = K(t, (0, 0), (0.10, -0.10), (0.36, 1.06), (0.5, 1.0)); coil(p, k, 1 - np.clip(w, -0.1, 1)); aim(p, k, w); return p
+        p = base(); w = K(t, (0, 0), (0.10, -0.10), (0.36, 1.06), (0.5, 1.0)); coil(p, k, 1 - np.clip(w, -0.1, 1)); aim(p, k, w); return p
 
-    @anim(f'storm_beam_{nm}_fire', 1.5, 'loop', [(0.0, ev('beam_start', m) + shake(0.5, 1.5))], only=O, detail=0.5)
+    @anim(f'storm_beam_{nm}_fire{X}', 1.5, 'loop', [(0.0, ev('beam_start', m) + shake(0.5, 1.5))], only=O, detail=0.5)
     def fire(t):
-        T = 1.5; p = stand(); aim(p, k, 1.0)
+        T = 1.5; p = base(); aim(p, k, 1.0)
         p.add(**{f'shake_{k}': 1.5, f'nwave_{k}': 1.5, f'nphase_{k}': TAU * 2 * t / T, f'head_yaw_{k}': S(t, T, 3.0), f'ny2_{k}': S(t, T, 2.0), f'bulge_{k}': 0.10, f'bulge_at_{k}': ((2 * t / T) % 1.0) * 17 - 2})
         return p
 
-    @anim(f'storm_beam_{nm}_end', 1.25, 'once', [(0.0, ev('beam_stop', m) + glow('charge', 0.0, 0.8)), (0.35, ev('smoke', m))], only=O, detail=0.35)
+    @anim(f'storm_beam_{nm}_end{X}', 1.25, 'once', [(0.0, ev('beam_stop', m) + glow(CH, 0.0, 0.8)), (0.35, ev('smoke', m))], only=O, detail=0.35)
     def end(t):
-        p = stand(); w = 1 - ramp(t, 0.12, 1.15); aim(p, k, w); r = K(t, (0, 0), (0.16, 1), (0.6, -0.2), (1.25, 0))
+        p = base(); w = 1 - ramp(t, 0.12, 1.15); aim(p, k, w); r = K(t, (0, 0), (0.16, 1), (0.6, -0.2), (1.25, 0))
         setv(p, 'np', k, (8, 14, 8, -8), r); p[f'jaw_{k}'] = K(t, (0, 46), (0.12, 46), (0.45, 8), (0.62, 14), (1.1, 0)); p.add(**{f'head_pitch_{k}': 11 * r, f'head_roll_{k}': K(t, (0.4, 0), (0.55, 8), (0.72, -7), (0.95, 0))})
         return p
 
     for d, sg in (('left', 1), ('right', -1)):
-        @anim(f'{nm}_turn_{d}', 0.75, 'hold', only=O, detail=0.3)
+        @anim(f'{nm}_turn_{d}{X}', 0.75, 'hold', only=O, detail=0.3)
         def turn(t, sg=sg):
-            p = stand(); w = K(t, (0, 0), (0.55, 1.05), (0.75, 1.0)); lim = 44 if s * sg >= 0 else 26
+            p = base(); w = K(t, (0, 0), (0.55, 1.05), (0.75, 1.0)); lim = 44 if s * sg >= 0 else 26
             p.add(**{f'head_yaw_{k}': sg * lim * w, f'ny3_{k}': sg * lim * 0.72 * w, f'ny2_{k}': sg * lim * 0.40 * w, f'ny1_{k}': sg * lim * 0.10 * w, f'head_roll_{k}': -sg * 5 * w}); return p
 
 
 for _k in ALL: head_set(_k)
+for _k in ALL: head_set(_k, air=True)
 
 
 # --------------------------------------------------------------------------- 7. body attacks
@@ -685,17 +693,18 @@ def twin_tail_strike(t):
     p = stand(); w = hump(t, 0.0, 0.9, 2.3, 3.4)
     y = K(t, (0, 0), (0.95, -17), (1.12, -18), (1.55, 21), (1.75, 16), (2.05, -13), (2.5, -4), (3.5, 0))                 # hips whip one way, then the other
     p.add(hips_yaw=y, body_yaw=-0.30 * y, spine_yaw=-0.25 * y, chest_yaw=-0.35 * y, body_y=-26 * w, body_pitch=-7 * w, body_x=-0.5 * y, body_roll=0.16 * y, foot_x=8 * w, fold=-0.26 * w, flap=6 * w, flap_R=0.35 * y, flap_L=-0.35 * y, mane=0.5 * w)
-    # right tail sweeps high from right to left, left tail follows low from left to right
-    a = K(t, (0, 0), (0.95, 1), (1.14, 1.04), (1.52, -1), (1.8, -0.8), (3.2, 0), (3.5, 0)); b = K(t, (0, 0), (0.9, 0.5), (1.42, 1.0), (1.58, 1.04), (1.98, -1), (2.3, -0.75), (3.4, 0), (3.5, 0))
-    p.add(tr_yaw=0.5 * y, tr_pitch=-10 * w, tstiff=0.35 * w)
+    # the scythe flips blade-down and reaps from the right, then lifts away while the fork sweeps the ground from the left
+    a = K(t, (0, 0), (0.95, 1), (1.14, 1.04), (1.52, -0.45), (1.72, -0.40), (2.25, 0.35), (3.2, 0), (3.5, 0)); b = K(t, (0, 0), (0.9, 0.75), (1.42, 1.15), (1.60, 1.18), (1.98, -0.80), (2.3, -0.55), (3.4, 0), (3.5, 0))
+    p.add(tr_yaw=0.5 * y, tr_pitch=-4 * w, tstiff=0.35 * w)
     setv(p, 'ty', 'R', (14, 34, 50, 58), a); setv(p, 'ty', 'L', (-14, -34, -48, -56), b)
-    hi = hump(t, 0.6, 1.10, 2.55, 3.35); lo = hump(t, 0.9, 1.45, 2.1, 2.9)
-    setv(p, 'tp', 'R', (-44, -48, -26, 0), hi); setv(p, 'tp', 'L', (2, 2, -2, 10), lo); p.add(tip_yaw_R=-22 * hump(t, 1.2, 1.4, 1.5, 1.8), tip_yaw_L=22 * hump(t, 1.66, 1.86, 1.96, 2.3))
+    r1 = hump(t, 0.45, 1.05, 1.54, 1.80); r2 = hump(t, 1.54, 1.80, 2.5, 3.35); l1 = hump(t, 0.4, 1.0, 1.55, 1.80); l2 = hump(t, 1.52, 1.82, 2.1, 2.9)
+    setv(p, 'tp', 'R', (-9, -8, 8, 26), r1); setv(p, 'tp', 'R', (-34, -34, -8, 10), r2); setv(p, 'tp', 'L', (-2, 0, 8, 22), l1); setv(p, 'tp', 'L', (22, 20, 10, 24), l2)
+    p.add(tip_roll_R=K(t, (0.35, 0), (1.05, 168), (1.62, 168), (2.35, 0)), tip_pitch_R=-14 * r1, tip_yaw_R=-16 * hump(t, 1.2, 1.4, 1.5, 1.8), tip_yaw_L=20 * hump(t, 1.66, 1.86, 1.96, 2.3))
     for i, k in enumerate(ALL): setv(p, 'np', k, (-4, -10, -12, -6), w); setv(p, 'ny', k, (0, 4, 10, 16), -y / 18); p.add(**{f'head_yaw_{k}': -1.2 * y, f'head_pitch_{k}': -2 * w, f'jaw_{k}': (14, 26, 10)[i] * hump(t, 1.0, 1.4, 2.0, 2.6)})
     return p
 
 
-@anim('energy_absorption', 7.0, 'once', [(0.8, ev('absorb_start', MOUTH['R'], 4.6) + ev('absorb_start', MOUTH['L'], 4.6) + glow('charge', 1.0, 4.0)), (3.0, ev('absorb_pulse', 'chest_fx', 1)), (4.0, ev('absorb_pulse', 'chest_fx', 2)), (5.0, ev('absorb_pulse', 'chest_fx', 3)), (5.4, ev('absorb_stop', MOUTH['R']) + ev('absorb_stop', MOUTH['L']) + shake(0.8, 0.5)), (6.2, glow('charge', 0.35, 1.0))], detail=0.8)
+@anim('energy_absorption', 7.0, 'once', [(0.8, ev('absorb_start', MOUTH['R'], 4.6) + ev('absorb_start', MOUTH['L'], 4.6) + glow('charge', 1.0, 4.0)), (3.0, ev('absorb_pulse', 'chest_fx', 1)), (4.0, ev('absorb_pulse', 'chest_fx', 2)), (5.0, ev('absorb_pulse', 'chest_fx', 3)), (5.4, ev('absorb_stop', MOUTH['R']) + ev('absorb_stop', MOUTH['L']) + shake(0.8, 0.5)), (6.0, glow('charge', 0.0, 1.0))], detail=0.8)
 def energy_absorption(t):
     p = stand(); w = hump(t, 0.2, 1.7, 5.4, 6.8); pl = 0.5 - 0.5 * np.cos(TAU * t)
     p.add(body_y=-16 * w + 3 * pl * w, body_pitch=6 * w, chest_pitch=5 * w + 1.2 * pl * w, breath=(1.0 + 1.6 * pl) * w, core=(0.8 + 1.6 * pl) * w, core_open=(0.7 + 0.3 * pl) * w, ring=(0.8 + 0.35 * pl) * w, mane=0.7 * w, fold=-0.36 * w, flap=(6 + 3 * pl) * w, flap3=4 * w)
@@ -753,9 +762,9 @@ def ultimate(t):
     pl = (0.5 - 0.5 * np.cos(TAU * t)) * hump(t, 3.0, 3.6, 7.5, 8.0)
     p.add(breath=S(t, 3.0, 0.8) * hump(t, 0, 0.6, 14, 15) + 1.6 * pl, core=0.2 * low + rise + 1.4 * pl + roar + fire + 2 * burst, core_open=0.6 * rise + 0.35 * pl + roar + fire + 0.4 * coil2 + burst, ring=-0.5 * low + 0.7 * rise + 0.25 * pl + 1.15 * roar + fire + 1.3 * burst, mane=-0.4 * low + 0.6 * rise + 1.2 * roar + fire + 1.4 * burst)
     # wings: wrap shut, open like a slow curtain, brace, snap, fold
-    p['fold'] = K(t, (0, 1), (5.0, 1.0), (6.4, 0.62), (8.0, 0.0), (11.95, 0.0), (12.3, 0.34), (12.42, 0.34), (12.7, 0.0), (13.8, 0.0), (14.9, 1.0), (15, 1.0))
+    p['fold'] = K(t, (0, 1), (4.8, 1.0), (5.5, 0.62), (6.0, 0.52), (6.5, 0.44), (7.0, 0.37), (7.5, 0.26), (8.0, 0.0), (11.95, 0.0), (12.3, 0.34), (12.42, 0.34), (12.62, 0.0), (13.8, 0.0), (14.9, 1.0), (15, 1.0))
     wo = open_ * (1 - ramp(t, 13.8, 14.9))
-    p.add(flap=6 * low + (18 + S(t, 3.0, 2.5)) * wo + 16 * roar - 24 * fire + 26 * coil2 + 10 * burst + 12 * q, flap2=5 * wo + 5 * roar - 5 * fire + 8 * q, flap3=7 * wo + 6 * roar - 7 * fire + 12 * K(t - 0.06, (12.38, 0), (12.68, 1), (12.95, -0.3), (13.3, 0.12), (13.7, 0)), flap5=5 * wo + 5 * roar + 12 * K(t - 0.1, (12.38, 0), (12.68, 1), (12.95, -0.3), (13.3, 0.12), (13.7, 0)), sweep=(6 + 4 * low) * wo + 6 * roar + 6 * fire + 5 * burst + 5 * low, twist=5 * wo + 6 * fire,
+    p.add(flap=6 * low + (18 + S(t, 3.0, 2.5)) * wo + 16 * roar - 24 * fire + 26 * coil2 - 16 * burst - 6 * q, flap2=5 * wo + 5 * roar - 5 * fire + 8 * q, flap3=7 * wo + 6 * roar - 7 * fire + 12 * K(t - 0.06, (12.38, 0), (12.68, 1), (12.95, -0.3), (13.3, 0.12), (13.7, 0)), flap5=5 * wo + 5 * roar + 12 * K(t - 0.1, (12.38, 0), (12.68, 1), (12.95, -0.3), (13.3, 0.12), (13.7, 0)), sweep=(6 + 4 * low) * wo + 6 * roar + 6 * fire + 5 * burst + 5 * low, twist=5 * wo + 6 * fire,
           spread=0.8 * wo + 0.6 * burst, flutter=2.4 * wo + 1.6 * roar + 1.6 * burst, flutter_phase=t * 8)
     for i, (k, s) in enumerate((('C', 0), ('R', -1), ('L', 1))):
         d = (0.0, 0.18, 0.30)[i]

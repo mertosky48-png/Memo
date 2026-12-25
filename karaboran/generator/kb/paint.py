@@ -212,7 +212,7 @@ class Painter:
         v = 0.17 + 0.54 * sh + 0.20 * rim + (rid - 0.5) * 0.17 + (big - 0.5) * 0.36 + lift
         v += 0.10 * (rid > 0.93)
         v += 0.12 * (c.n[1] * 0.5 + 0.5 - 0.45)
-        v -= (1 - c.ao) * 0.55
+        v -= (1 - c.ao) * 0.32
         v -= 0.16 * np.exp(-c.edge / 1.6)
         col = self.ramp(ramp, v, c)
         # thundercloud marbling: ash-grey swirls flowing along the body
@@ -254,17 +254,17 @@ class Painter:
             S = np.stack([x, y, x + np.cos(a) * l, y + np.sin(a) * l, np.full(ns, 0.55 * max(c.px, 0.8))], 1)
             d = seg_dist((c.u * c.W).ravel(), (c.v * c.H).ravel(), S).reshape(c.u.shape)
             v += 0.20 * (d < 1.0); v -= 0.13 * ((d >= 1.0) & (d < 2.2))
-        v -= (1 - c.ao) * 0.50
+        v += 0.08 - (1 - c.ao) * 0.30
         col = self.ramp(ramp, v, c)
         iri = smooth(0.55, 0.75, self.noise(c.Pw, 44, 91, 3))               # faint violet sheen
         c.col = mix(col, col * np.array((1.04, 0.90, 1.22)), iri * 0.8); c.v = v
         return c
 
     def m_headscale(self, c):
-        self.m_scale(c, fine=0.66, lift=0.05); self.face_marks(c); return c
+        self.m_scale(c, fine=0.66, lift=0.13); self.face_marks(c); return c
 
     def m_headplate(self, c):
-        self.m_plate(c, lift=0.03, fine=0.7); self.face_marks(c); return c
+        self.m_plate(c, lift=0.12, fine=0.7); self.face_marks(c); return c
 
     def face_marks(self, c):
         """Sink the eye sockets so the lit eyes read from far away; soot around the lips."""
@@ -277,7 +277,7 @@ class Painter:
     def m_belly(self, c):
         P = c.P
         n1, n2 = self.noise(P, 14, 41, 4), self.noise(P, 3.6, 42, 2)
-        L = c.A if not c.cap else c.B
+        L = c.A
         per = 8.0
         fr = (L + (n1 - 0.5) * 2.4) / per; fr = fr - np.floor(fr)
         v = 0.46 + 0.22 * fr + (n1 - 0.5) * 0.36 + (n2 - 0.5) * 0.16
@@ -338,6 +338,7 @@ class Painter:
             self.put(c.eC, self.glow(g))
         g = smooth(0.80, 1.0, t) * 0.75
         self.put(c.eC, self.glow(g))
+        if 'Spire' in c.b.bone.name: self.put(c.eN, self.glow(smooth(0.72, 1.0, t) * 0.6))
         return c
 
     def m_claw(self, c):
@@ -396,8 +397,8 @@ class Painter:
         v = 0.36 + fac + (n - 0.5) * 0.4 + 0.30 * (c.edge < 1.1 * c.px) + 0.10 * c.n[1]
         c.col = self.ramp('crystal', v, c)
         self.put(c.eC, self.glow(np.clip(0.55 + v * 0.55, 0, 1)))
-        core = np.clip(0.62 - c.edge / 5.0, 0, 1)                             # resting state: only the facet edges smoulder
-        self.put(c.eN, self.glow(core * 0.62))
+        core = np.clip(1.0 - c.edge / 14.0, 0.55, 1)                             # resting state: only the facet edges smoulder
+        self.put(c.eN, self.glow(core * 0.85))
         return c
 
     def m_geode(self, c):
@@ -423,7 +424,7 @@ class Painter:
     def m_bone(self, c):
         """Wing fingers: dark tendon with a storm vein along the top."""
         x = c.P[..., 0]; n = self.noise(c.P, 9, 121, 3)
-        v = 0.36 + (n - 0.5) * 0.36 + 0.22 * c.n[1] - 0.12 * (np.sin(x / 3.1 + n * 4) > 0.86) - (1 - c.ao) * 0.2 + 0.16 * (c.eT < 1.2 * c.px) - 0.16 * (c.eB < 1.2 * c.px)
+        v = 0.52 + (n - 0.5) * 0.30 + 0.16 * c.n[1] - 0.12 * (np.sin(x / 3.1 + n * 4) > 0.86) - (1 - c.ao) * 0.2 + 0.16 * (c.eT < 1.2 * c.px) - 0.16 * (c.eB < 1.2 * c.px)
         c.col = self.ramp('bone', v, c)
         if c.f in ('up', 'down') and c.W > c.H * 0:
             wob = (self.noise(c.P, 12, 122, 3) - 0.5) * c.H * 0.8
@@ -437,7 +438,7 @@ class Painter:
         rng = np.random.default_rng(int(c.b.uvkey[-1]) * 31 + 5)
         x, y = (c.u - 0.5) * c.W, (1 - c.v) * c.H                            # y up from the root
         al = np.zeros_like(x); col = np.zeros(x.shape + (3,))
-        for layer, (n, hh, wk, dv) in enumerate(((13, 0.70, 2.0, -0.16), (11, 0.90, 1.7, -0.05), (10, 1.0, 1.35, 0.07))):
+        for layer, (n, hh, wk, dv) in enumerate(((8, 0.70, 2.0, -0.20), (6, 0.90, 1.7, -0.10), (5, 1.0, 1.35, -0.02))):
             for j in rng.permutation(n):
                 x0 = (j + 0.5) / n * c.W * 0.92 - c.W * 0.46 + rng.uniform(-1.8, 1.8)
                 h = c.H * hh * rng.uniform(0.72, 0.99) * (1 - 0.34 * (abs(x0) / (c.W / 2)) ** 2)

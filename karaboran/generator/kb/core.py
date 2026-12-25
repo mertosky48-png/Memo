@@ -6,6 +6,7 @@ The Bedrock/GeckoLib files mirror X, that flip happens only inside the exporters
 Bone/cube rotations are Euler degrees applied as R = Rz * Ry * Rx (Blockbench 'ZYX').
 """
 import math
+import re
 import uuid
 import numpy as np
 
@@ -142,7 +143,8 @@ class Bone:
         b = Box(self, name, frm, to, mat, **kw)
         self.boxes.append(b)
         if sym:
-            m = mirror_box(b, self, name.replace('_r', '_l') if name.endswith('_r') else name + '_l')
+            new = re.sub(r'_r(?=(_\d+)?$)', '_l', name)
+            m = mirror_box(b, self, new if new != name else name + '_l')
             self.boxes.append(m)
         return b
 
