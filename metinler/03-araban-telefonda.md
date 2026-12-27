@@ -37,4 +37,6 @@ Araban telefonda sıradan mı çıkıyor? Üç küçük değişiklik yetiyor.
 
 Dördüncü açı yukarıda, onu da ben çekiyorum. Drone çekimi için mesaj at.
 
+Animasyon Claude ile kodlandı, anlatıcı sesi yapay zekâ.
+
 #arabafotoğrafı #dronecekimi #otomobil #arabatutkusu
