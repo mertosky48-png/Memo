@@ -1,5 +1,5 @@
 # 03 · Araban telefonda neden sıradan görünüyor?
-Süre: yaklaşık 38 sn · Kanca: SEÇİLMEDİ
+Süre: yaklaşık 38 sn · Kanca: C (seçildi)
 
 ## Kanca seçenekleri
 **A (itiraz):** Araban çirkin çıkmıyor. Sen fazla yakından çekiyorsun.
@@ -7,7 +7,7 @@ Süre: yaklaşık 38 sn · Kanca: SEÇİLMEDİ
 **C (somut sonuç):** Beş adım geri git. Arabanın fotoğrafı değişecek.
 
 ## Metin (kancadan sonra)
-Yakından çekince geniş açı burnu şişirir.
+Çok yakından çekince burun şişer.
 Arka taraf küçülür, oran bozulur.
 Beş adım geri çekil.
 Sonra iki kat yakınlaştır.
@@ -19,14 +19,14 @@ Araba bir anda daha heybetli durur.
 Üçüncüsü, arka plan.
 Çöp kutusu da karede, tabela da.
 Arabayı değil, kendi yerini değiştir.
-Bir de telefonun hiç çıkamayacağı bir açı var.
+Bir de telefonla yakalayamayacağın bir açı var.
 Yukarısı.
 Yol, gölge ve araba aynı karede.
 O kareyi ben çekiyorum.
 Drone çekimi için bana mesaj at.
 
 ## Vurgulanacak kelimeler
-yakından · burnu şişirir · beş adım · iki kat · göz hizası · far hizasına · heybetli · arka plan · yerini · yukarısı · drone çekimi
+yakından · burun şişer · beş adım · iki kat · göz hizası · far hizasına · heybetli · arka plan · yerini · yukarısı · drone çekimi
 
 ## Instagram açıklaması
 Araban telefonda sıradan mı çıkıyor? Üç küçük değişiklik yetiyor.
