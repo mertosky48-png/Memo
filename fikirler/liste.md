@@ -12,4 +12,4 @@
 10. Drone kaldırmadan önce bakılacak üç şey: rüzgâr, izin, insanlar (güncel SHGM kuralı kaynaktan doğrulanacak)
 11. Yakıt göstergendeki küçük ok sana ne söylüyor?
 12. ACELE ile SABIR: eve önce kim varır? (konuşmasız çizgi film)
-13. Akan nehrin ortasına bu duvar nasıl örülür? (3D baraj, hızlandırılmış)
+13. Akan nehrin ortasına baraj nasıl yapılır? (3D, hızlandırılmış)
