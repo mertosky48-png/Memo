@@ -10,3 +10,4 @@
 8. Araba rengi drone çekiminde neyi değiştirir?
 9. Tek arabayla, tek pilde beş farklı çekim
 10. Drone kaldırmadan önce bakılacak üç şey: rüzgâr, izin, insanlar (güncel SHGM kuralı kaynaktan doğrulanacak)
+11. Yakıt göstergendeki küçük ok sana ne söylüyor?
