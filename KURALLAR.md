@@ -1,0 +1,31 @@
+# KURALLAR
+
+## Hesap
+- Konu: araba, trafik, drone. Dil: Türkçe, konuşur gibi.
+- Hedef: hesabı takip etmeyen kişilere ulaşmak.
+
+## Teklif
+Drone çekimi. Her reelin son cümlesi buna bağlanır.
+Çağrı: "Drone çekimi için bana mesaj at."
+Yazılmayacaklar: fiyat, teslim süresi, müşteri sayısı (sahibi vermedikçe).
+
+## Metin
+- 30-45 saniye, 80-105 kelime. Her satır tek nefes.
+- İlk cümle: merak, somut sonuç ya da itiraz. Abartı ve tutmayacak vaat yok.
+- Her metin için 3 kanca. Seçimi hesap sahibi yapar.
+- Bilgi ve sayı kaynaktan doğrulanır, uydurulmaz.
+
+## Video ve ses
+- 1080x1920, 30 fps, MP4. 3D çizgi film ya da hesap sahibinin kendi drone çekimi.
+- Ses: Supertonic M1 (Türkçe, ücretsiz). Ücretli adımda önce maliyet söylenir, onay beklenir.
+- Altyazı 1-2 kelimelik parçalar, cümle başına 1-3 kelime renkli.
+- Yazı alanı: üstten 230, alttan 480 piksel boş kalır.
+- Yapay zekâ kullanımı açıklamada yazılır.
+
+## Paylaşım
+- Önce hesap sahibi izler. Onay gelmeden paylaşım ya da zamanlama yok.
+- Planlayıcı: Picsart. Önce takvim gösterilir, onaydan sonra zamanlanır ve zamanlandığı kontrol edilir.
+- Veri yokken: günde 1 reel, 19.00 (İstanbul). Veri gelince saat rapora göre değişir.
+
+## İşe yarayanlar
+(İlk haftalık rapordan sonra dolacak.)
