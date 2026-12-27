@@ -1,5 +1,5 @@
 # 11 · Yakıt göstergendeki küçük ok
-Süre: yaklaşık 22 sn · Kanca: hesap sahibinden · Görünüm: gerçek hayat gibi, çizgi film değil
+Süre: 21 sn · Kanca: hesap sahibinden · Görünüm: gerçek hayat gibi, çizgi film değil
 
 ## Metin
 Yakıt göstergendeki küçük ok, sana ne söylüyor?
@@ -34,5 +34,5 @@ Yağmurlu sahneler temsilî. Ok yakın planı bilgisayarda üretildi, anlatıcı
 - Daha eski bir Mercedes örneği olabileceği için "icat eden" değil "öneren" yazıldı: https://www.theautopian.com/rip-the-guy-who-put-the-little-arrow-on-your-fuel-gauge-though-i-think-there-was-an-earlier-one/
 
 ## Kullanılan görüntü ve sesler (Adobe Stock, ücretsiz bölüm, lisanslı)
-Video: 389242612, 834627719, 175567730, 240616608, 1974503867, 1967618483, 379790415 · Fotoğraf: 174917255
+Video: 389242612, 834627719, 240616608, 1974503867, 1967618483, 379790415 · Fotoğraf: 174917255, 236386653
 Ses: 1925599545, 2261413208, 1925579950, 1925634538, 2261407006

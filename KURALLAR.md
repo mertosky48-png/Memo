@@ -20,6 +20,8 @@ Yazılmayacaklar: fiyat, teslim süresi, müşteri sayısı (sahibi vermedikçe)
 - Ses: Supertonic M1 (Türkçe, ücretsiz). Ücretli adımda önce maliyet söylenir, onay beklenir.
 - Altyazı 1-2 kelimelik parçalar, cümle başına 1-3 kelime renkli.
 - Yazı alanı: üstten 230, alttan 480 piksel boş kalır.
+- Gerçek hayat görünümü istenince: Adobe Stock'un ücretsiz bölümünden gerçek çekim ve kendi drone görüntüsü. Temsilî sahne ekranda yazılır.
+- Seslendirici "ok" kelimesini "okey" okuyor. Seslendirme metnine "okk" yazılır, kayıt dinletilerek kontrol edilir.
 - Yapay zekâ kullanımı açıklamada yazılır.
 
 ## Paylaşım
