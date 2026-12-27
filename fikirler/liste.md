@@ -13,3 +13,10 @@
 11. Yakıt göstergendeki küçük ok sana ne söylüyor?
 12. ACELE ile SABIR: eve önce kim varır? (konuşmasız çizgi film)
 13. Akan nehrin ortasına baraj nasıl yapılır? (3D, hızlandırılmış)
+14. Baraj nasıl elektrik üretir?
+15. Jeotermal santral nasıl elektrik üretir?
+16. Gelgit santrali nasıl yapılır, nerelere yapılır?
+17. Rüzgâr santrali nasıl yapılır?
+18. Güneş santrali nasıl yapılır, nasıl elektrik üretir?
+19. Nükleer reaktör nasıl elektrik üretir?
+20. Uçağın motoru havada durursa ne olur? (Piaggio P.180)
