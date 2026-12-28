@@ -9,7 +9,6 @@ Su çarpar, çark döner. Çarkın mili, yukarıdaki jeneratörü de çevirir.
 Mıknatıslar bakır tellerin içinde döner, ve elektrik doğar.
 İşi biten su bitmez, nehre geri döner.
 Trafo gerilimi yükseltir, teller elektriği şehre taşır.
-Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Suyu tutan bu duvar evindeki ışığı nasıl yakıyor?
@@ -20,6 +19,6 @@ Sıradaki hangisi olsun? Rüzgâr mı, güneş mi?
 
 Drone çekimi için bana mesaj at.
 
-Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.
+Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #baraj #elektrik #nasılçalışır #3danimasyon #mühendislik

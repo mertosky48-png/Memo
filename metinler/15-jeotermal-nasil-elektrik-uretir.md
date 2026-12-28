@@ -9,7 +9,6 @@ Sıcak su basınçla yukarı çıkar, yüzeye yaklaşınca bir kısmı buhar olu
 Buhar ayrılır, türbini döndürür. Türbin de jeneratörü çevirir.
 Soğuyan su, ikinci kuyudan yerin altına geri verilir. Orada yeniden ısınır.
 Türkiye'de bu santrallerin çoğu Ege'dedir. Denizli, Aydın, Manisa.
-Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Yerin altındaki sıcaklık evine nasıl elektrik olur?
@@ -22,6 +21,6 @@ Not: Kolay anlaşılsın diye derinliği kısalttım. Bazı santrallerde sıcak 
 
 Drone çekimi için bana mesaj at.
 
-Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.
+Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #jeotermal #elektrik #nasılçalışır #3danimasyon #ege

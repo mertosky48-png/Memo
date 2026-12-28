@@ -11,7 +11,6 @@ Motorda hava sıkıştırılır, yakıt yanar. Sıcak gaz türbini, türbin de p
 Peki motor durursa? Duran pervanenin kanatları rüzgâra yan döner, direnç azalır.
 Uçak, öteki motorla uçmaya devam eder.
 İkisi de durursa hemen düşmez. Süzülür, pilot inecek yer arar.
-Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Uçağın motoru havada durursa ne olur?
@@ -24,7 +23,7 @@ Not: Motorun içini sadeleştirerek gösterdim. Uçağın dış gövdesi, Paolo 
 
 Drone çekimi için bana mesaj at.
 
-Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.
+Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #uçak #havacılık #piaggio #3danimasyon #nasılçalışır
 

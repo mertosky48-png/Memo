@@ -10,7 +10,6 @@ Elektronlar tek yöne akar. İşte bu elektriktir.
 Bu akım evde kullanılmaz. Önce invertör onu dalgalı akıma çevirir.
 Trafo gerilimi yükseltir, elektrik şehre gider.
 Gece olunca üretim durur, depolanan enerji devreye girer.
-Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Hiçbir çarkı dönmeyen bu santral nasıl elektrik üretiyor?
@@ -23,6 +22,6 @@ Not: Her güneş santralinde batarya yoktur.
 
 Drone çekimi için bana mesaj at.
 
-Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.
+Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #güneşenerjisi #güneşpaneli #elektrik #3danimasyon #nasılçalışır

@@ -10,7 +10,6 @@ Rüzgâr kanadı iter ve kaldırır, pervane döner.
 İçeride dişliler bu yavaş dönüşü hızlandırır. Jeneratör elektrik üretir.
 Fırtına çok sertse, kanatlar yan döner ve pervane durur.
 Elektrik kulenin içinden iner, şehre gider.
-Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Bu dev pervane tepenin üstüne nasıl dikiliyor?
@@ -23,6 +22,6 @@ Not: Bazı türbinlerde dişli kutusu yoktur, kanatlar jeneratörü doğrudan ç
 
 Drone çekimi için bana mesaj at.
 
-Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.
+Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #rüzgarenerjisi #türbin #elektrik #3danimasyon #nasılyapılır

@@ -9,7 +9,6 @@ Isınan su, buhar üreticisine gider, ve ikinci suyu kaynatır. İki su birbirin
 Buhar türbini döndürür, jeneratör elektrik üretir.
 Kuleden çıkan beyaz bulut duman değil, su buharıdır.
 Kontrol çubukları indirilince, zincirleme tepkime durur.
-Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Nükleer santral aslında dev bir çaydanlık. Nasıl mı?
@@ -22,6 +21,6 @@ Not: Videoda basınçlı su tipi reaktörü sadeleştirerek anlattım. Her santr
 
 Drone çekimi için bana mesaj at.
 
-Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.
+Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #nükleer #elektrik #nasılçalışır #3danimasyon #bilim
