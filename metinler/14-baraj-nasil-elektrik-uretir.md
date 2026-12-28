@@ -16,7 +16,7 @@ Suyu tutan bu duvar evindeki ışığı nasıl yakıyor?
 
 Gölde biriken su dik bir borudan iner, türbini çevirir. Türbin de jeneratörü. Mıknatıslar bakır tellerin içinde dönünce elektrik doğar. Su ise bitmez, nehre geri döner.
 
-Sıradaki hangisi olsun? Yoruma yaz.
+Sıradaki hangisi olsun? Rüzgâr mı, güneş mi?
 
 Drone çekimi için bana mesaj at.
 

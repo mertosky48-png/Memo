@@ -19,6 +19,8 @@ Güneş ışığı silisyuma çarpar, elektronları yerinden koparır. Elektronl
 
 Çatına kurar mıydın? Yoruma yaz.
 
+Not: Her güneş santralinde batarya yoktur.
+
 Drone çekimi için bana mesaj at.
 
 Görüntüler 3D modelleme, seslendirme yapay zekâ. Son sahne kendi drone çekimim.

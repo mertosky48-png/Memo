@@ -15,7 +15,7 @@ Drone çekimi için bana mesaj at.
 ## Instagram açıklaması
 Deniz her gün yükselip alçalıyor. Bundan elektrik çıkar mı?
 
-Çıkar. Koyun ağzına içinde türbinler olan bir set yapılır. Deniz yükselince koy dolar, çekilince içerideki su türbinden geçip denize döner.
+Çıkar. Koy ağzına, içinde türbinler olan bir set yapılır. Deniz yükselince koy dolar, çekilince içerideki su türbinden geçip denize döner.
 
 Her yere yapılmaz. Fransa'daki Rance ve Güney Kore'deki Sihwa bilinen örnekler. Bizim denizlerimizde gelgit çok az.
 
