@@ -28,4 +28,4 @@ Bu görüntü gerçek değil. Araba, kar, orman, telefon, hatta kameranın titre
 Sürücüsü nerede? (Blender kısa film)
 
 ## Paylaşım notu
-Instagram gerçekçi dijital görüntüde etiket ister. Paylaşırken "Yapay zekâ bilgisi" etiketi açılır.
+Instagram gerçekçi dijital görüntüde etiket ister. Picsart ile paylaşımda bu ayar yok; "Yapay zekâ bilgisi" etiketi Instagram uygulamasından açılır.

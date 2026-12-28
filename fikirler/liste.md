@@ -20,4 +20,4 @@
 18. Güneş santrali nasıl yapılır, nasıl elektrik üretir?
 19. Nükleer reaktör nasıl elektrik üretir?
 20. Uçağın motoru havada durursa ne olur? (Piaggio P.180)
-21. Kar fırtınası: sürücüsü nerede? (27 saniyelik gerçekçi kısa film)
+21. Kar fırtınası: sürücüsü nerede? (28 saniyelik gerçekçi kısa film, hazır, onay bekliyor)
