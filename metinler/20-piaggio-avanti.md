@@ -21,8 +21,6 @@ Pencere mi, koridor mu? Yoruma yaz.
 
 Not: Motorun içini sadeleştirerek gösterdim. Uçağın dış gövdesi, Paolo Amoroso ve ekibinin açık kaynaklı FlightGear P180 modeli. Kabini ve motorun içini ben modelledim.
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #uçak #havacılık #piaggio #3danimasyon #nasılçalışır

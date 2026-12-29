@@ -22,8 +22,6 @@ Bunu daha önce duymuş muydun?
 
 Not: Bazı santraller su içeri girerken üretir, Sihwa böyle çalışır. Videoda su çekilirken üreten türü anlattım.
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #gelgit #deniz #elektrik #3danimasyon #mühendislik

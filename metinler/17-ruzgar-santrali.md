@@ -20,8 +20,6 @@ Yakınında rüzgâr gülü var mı?
 
 Not: Bazı türbinlerde dişli kutusu yoktur, kanatlar jeneratörü doğrudan çevirir.
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #rüzgarenerjisi #türbin #elektrik #3danimasyon #nasılyapılır

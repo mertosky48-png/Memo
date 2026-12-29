@@ -19,8 +19,6 @@ Senin orada kaplıca var mı? Yoruma yaz.
 
 Not: Kolay anlaşılsın diye derinliği kısalttım. Bazı santrallerde sıcak su, buharlaşan başka bir sıvıyı ısıtır.
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #jeotermal #elektrik #nasılçalışır #3danimasyon #ege

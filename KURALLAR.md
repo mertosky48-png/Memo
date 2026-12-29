@@ -5,8 +5,7 @@
 - Hedef: hesabı takip etmeyen kişilere ulaşmak.
 
 ## Teklif
-Drone çekimi. Videonun sonuna drone çekimi sahnesi ya da çağrısı eklenmez (sahibi istemedi, 28 Aralık 2026). Çağrı yalnız açıklamada.
-Çağrı: "Drone çekimi için bana mesaj at."
+Drone çekimi. Videonun sonuna drone çekimi sahnesi ya da çağrısı eklenmez (sahibi istemedi, 28 Aralık 2026). Açıklama yazısında da drone çağrısı yok (29 Aralık 2026).
 Yazılmayacaklar: fiyat, teslim süresi, müşteri sayısı (sahibi vermedikçe).
 
 ## Metin

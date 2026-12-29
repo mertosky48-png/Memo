@@ -20,8 +20,6 @@ Güneş ışığı silisyuma çarpar, elektronları yerinden koparır. Elektronl
 
 Not: Her güneş santralinde batarya yoktur.
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #güneşenerjisi #güneşpaneli #elektrik #3danimasyon #nasılçalışır

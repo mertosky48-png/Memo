@@ -17,8 +17,6 @@ Gölde biriken su dik bir borudan iner, türbini çevirir. Türbin de jeneratör
 
 Sıradaki hangisi olsun? Rüzgâr mı, güneş mi?
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #baraj #elektrik #nasılçalışır #3danimasyon #mühendislik

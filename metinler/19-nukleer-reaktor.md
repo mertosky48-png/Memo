@@ -19,8 +19,6 @@ Nükleer enerji: evet mi, hayır mı? Yoruma yaz.
 
 Not: Videoda basınçlı su tipi reaktörü sadeleştirerek anlattım. Her santralde soğutma kulesi olmaz, deniz suyuyla soğutulanlar da var.
 
-Drone çekimi için bana mesaj at.
-
 Görüntüler 3D modelleme, seslendirme yapay zekâ.
 
 #nükleer #elektrik #nasılçalışır #3danimasyon #bilim
