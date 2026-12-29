@@ -22,4 +22,4 @@
 20. Uçağın motoru havada durursa ne olur? (Piaggio P.180)
 21. Kar fırtınası: sürücüsü nerede? (28 saniyelik gerçekçi kısa film, 29 Aralık 22.00 Instagram için zamanlandı)
 22. Köye elektrik geliyor: 3. sigortayı bekle (27 saniyelik gerçekçi kısa film, 30 Aralık 22.00 Instagram için zamanlandı)
-23. Lavda sucuk pişer mi? Yanardağa FPV dalışı (29 saniyelik gerçekçi ve komik kısa film, yalnız Instagram)
+23. Lavda sucuk pişer mi? Yanardağa FPV dalışı (29 saniyelik gerçekçi ve komik kısa film, yalnız Instagram; hazır, müziği ve paylaşımı sahibi yapacak)
