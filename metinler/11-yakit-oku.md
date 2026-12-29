@@ -9,7 +9,6 @@ Ok nereyi gösteriyorsa, depo kapağı o tarafta.
 Kiralık arabada bile, inip bakmana gerek yok.
 Şimdi git, kendi arabana bak.
 Seninki sağda mı, solda mı?
-Arabanı bir de yukarıdan görmek istersen, drone çekimi için bana mesaj at.
 
 ## Vurgulanacak kelimeler
 ok · mühendis · sırılsıklam · yanlış taraftan · depo kapağı · kiralık arabada · gerek yok · kendi arabana · sağda / solda · yukarıdan · mesaj at
@@ -23,11 +22,9 @@ Fikri 1986'da bir Ford mühendisi, Jim Moylan önerdi. Yağmurda pompaya yanlı�
 
 Her arabada yok. Sende var mı, sağda mı solda mı? Yoruma yaz, bilmeyen arkadaşına gönder.
 
-Arabanı bir de yukarıdan görmek istersen drone çekimi için mesaj at.
+Yağmurlu sahneler temsilî. Ok yakın planı bilgisayarda üretildi, anlatıcı sesi yapay zekâ. Diğer görüntüler gerçek çekim (Adobe Stock).
 
-Yağmurlu sahneler temsilî. Ok yakın planı bilgisayarda üretildi, anlatıcı sesi yapay zekâ. Diğer görüntüler gerçek çekim (Adobe Stock), son sahne kendi drone çekimim.
-
-#araba #arababilgisi #otomobil #yakıt #dronecekimi
+#araba #arababilgisi #otomobil #yakıt
 
 ## Kaynaklar
 - Jim Moylan, 17 Nisan 1986 tarihli öneri yazısı, ilk kez 1989 Ford Escort ve Mercury Tracer: https://www.autonews.com/executives/an-obituary-james-moylan-1223/ , https://www.designnews.com/automotive-engineering/how-your-car-got-its-fuel-fill-arrow-on-the-gas-gauge

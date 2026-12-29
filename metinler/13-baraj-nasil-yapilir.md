@@ -1,5 +1,5 @@
 # 13 · Akan nehrin ortasına baraj nasıl yapılır?
-Süre: 33,1 sn · Görünüm: gerçekçi 3D hızlandırılmış çekim (Blender, Cycles), son sahne hesap sahibinin kendi drone çekimi
+Süre: 30 sn · Görünüm: gerçekçi 3D hızlandırılmış çekim (Blender, Cycles)
 
 ## Hikâye
 - 0 sn: Bitmiş baraj, göl ve köy. "Akan nehrin ortasına baraj nasıl yapılır?"
@@ -9,7 +9,6 @@ Süre: 33,1 sn · Görünüm: gerçekçi 3D hızlandırılmış çekim (Blender,
 - 13 sn: Gölün içinden bakış. Su duvara dayanır ve yükselir.
 - 19 sn: Etraf yeşerir. 22 sn: tarlalar, yol, köprü, evler.
 - 25 sn: Akşam olur, ışıklar yanar. "Memleketinde hangi baraj var? Yoruma yaz."
-- 31 sn: Kendi drone çekimi. "Drone çekimi için mesaj at."
 
 ## Seslendirme (Supertonic M1)
 Akan bir nehrin ortasına, baraj nasıl yapılır?
@@ -21,7 +20,6 @@ Nehir, koca bir göle döner.
 Sonra etrafı değişir. Önce yeşil gelir.
 Ardından tarlalar, yollar, evler.
 Akşam olunca, o suyun gücüyle ışıklar yanar.
-Böyle bir yeri en iyi yukarıdan görürsün. Drone çekimi için bana mesaj at.
 
 ## Instagram açıklaması
 Akan nehrin ortasına baraj nasıl yapılır? 30 saniyede izle.
@@ -32,11 +30,9 @@ Memleketinde hangi baraj var? Yoruma yaz.
 
 Not: Kolay anlaşılsın diye sadeleştirdim. Dar vadilerde nehir genelde önce bir tünelle yana alınır, elektriği de suyun çevirdiği türbinler üretir.
 
-Böyle yerleri en iyi yukarıdan görürsün. Drone çekimi için bana mesaj at.
+Baraj 3D modelleme, seslendirme yapay zekâ.
 
-Baraj 3D modelleme, seslendirme yapay zekâ. Son görüntü kendi drone çekimim.
-
-#baraj #mühendislik #3danimasyon #timelapse #dronecekimi
+#baraj #mühendislik #3danimasyon #timelapse
 
 ## Kaynak (nehrin yana alınması)
 - https://silo.tips/download/su-yapilari-ders-notlar-yrd-do-dr-umut-okkan-balkesir-niversitesi-naat-mh-bl-hid
