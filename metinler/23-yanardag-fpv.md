@@ -1,32 +1,30 @@
-# 23. Yanardağa FPV dalışı (kısa film)
+# 23. Lavda sucuk pişer mi? Yanardağa FPV dalışı (kısa film)
 
-27 saniye, tek plan, konuşma yok. Öndeki drone'u ikinci bir FPV drone'un kamerasından görüyoruz. Görüntü ve ses tamamen kodla üretildi (Blender, Python).
+28,6 saniye, tek plan, konuşma yok. Yalnız Instagram için. Öndeki drone'u ikinci bir FPV drone'un kamerasından görüyoruz; altında ipe bağlı sucuk var. Görüntü ve ses tamamen kodla üretildi (Blender, Python).
 
 ## Akış
-- 0-3 sn: Lav nehrinin yanından krater ağzına tırmanış.
-- 4-7 sn: Krater duvarından 90 metre dalış.
-- 7-11 sn: Lav gölünün üstü, kaya kemeri, kuleler, lav fıskiyeleri.
-- 12-17 sn: İçinden lav akan tünel.
-- 17-19 sn: Bulut denizinin üstüne çıkış.
-- 19-22 sn: Patlama, yanımızdan geçen kor taşlar.
-- 22-25 sn: Taş çarpar, kamera taklalar atarak düşer.
-- 25-27 sn: Öndeki drone geri döner, yerdeki kameraya bakar.
+- 0-3 sn: Lav nehrinin yanından krater ağzına tırmanış. Sucuk ipte sallanıyor.
+- 4-7 sn: Krater duvarından 90 metre dalış. "Mümkünse U dönüşü yapın."
+- 7-11 sn: Lav gölünün üstü, kaya kemeri, kuleler, lav fıskiyeleri. "Yer lav!"
+- 12-17 sn: İçinden lav akan tünel. "GPS: hiçbir fikrim yok."
+- 17-19 sn: Bulut denizinin üstüne çıkış, sucuk %100, fırın zili.
+- 19-22 sn: Patlama, yanımızdan geçen kor taşlar. "Hava durumu: parçalı taşlı."
+- 22-25 sn: Taş çarpar, kamera taklalar atarak düşer. "Garanti kapsamı dışı."
+- 25-28 sn: Öndeki drone geri döner, pişmiş sucuğu yerdeki kameranın önüne sarkıtır.
 
 ## Ekrandaki yazılar
-- İlk 3 saniye: Yanardağın içine daldık / İkisi de çıkabilecek mi?
-- Son: Biri çıkamadı / Geri döner miydin?
+- İlk 3 saniye: İki drone'la yanardağa daldık / Lavda sucuk pişer mi?
+- Solda sayaç: hız, lava uzaklık, sucuk yüzdesi
+- Son: Bir drone gitti ama sucuk pişti! / Ekmek kimden?
 
 ## Instagram açıklaması
-İki drone yanardağın içine daldı. Biri çıkamadı.
+Lavda sucuk pişer mi? İki drone yanardağın içine daldı.
 
-Sen olsan düşen drone için geri döner miydin? Yoruma yaz.
+Bir drone gitti ama sucuk pişti. Ekmek kimden? Yoruma yaz.
 
-Bu görüntü gerçek değil. Yanardağ, drone'lar, lav, duman, düşüş: hepsi Blender ve Python koduyla üretildi. Drone ve çevre sesleri de bilgisayar üretimi.
+Bu görüntü gerçek değil. Yanardağ, drone'lar, lav, sucuk: hepsi Blender ve Python koduyla üretildi. Drone ve çevre sesleri de bilgisayar üretimi.
 
-#fpv #drone #yanardağ #blender #kısafilm
-
-## YouTube başlığı
-İki drone yanardağın içine daldı (Blender kısa film)
+#fpv #drone #yanardağ #sucuk #blender
 
 ## Paylaşım notu
 Videonun müziğe yer bırakan sürümü de var (videolar/23-yanardag-fpv-muzik.mp4). Müziği sahibi Instagram uygulamasında ekler; "Yapay zekâ bilgisi" etiketi de orada açılır.
