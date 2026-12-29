@@ -1,16 +1,16 @@
 # 23. Lavda sucuk pişer mi? Yanardağa FPV dalışı (kısa film)
 
-28,6 saniye, tek plan, konuşma yok. Yalnız Instagram için. Öndeki drone'u ikinci bir FPV drone'un kamerasından görüyoruz; altında ipe bağlı sucuk var. Görüntü ve ses tamamen kodla üretildi (Blender, Python).
+29,5 saniye, tek plan, konuşma yok. Yalnız Instagram için. Öndeki drone'u ikinci bir FPV drone'un kamerasından görüyoruz; altında ipe bağlı sucuk var. Görüntü ve ses tamamen kodla üretildi (Blender, Python).
 
 ## Akış
 - 0-3 sn: Lav nehrinin yanından krater ağzına tırmanış. Sucuk ipte sallanıyor.
 - 4-7 sn: Krater duvarından 90 metre dalış. "Mümkünse U dönüşü yapın."
 - 7-11 sn: Lav gölünün üstü, kaya kemeri, kuleler, lav fıskiyeleri. "Yer lav!"
-- 12-17 sn: İçinden lav akan tünel. "GPS: hiçbir fikrim yok."
-- 17-19 sn: Bulut denizinin üstüne çıkış, sucuk %100, fırın zili.
+- 12-17 sn: İçinden lav akan tünel. "GPS: beni karıştırmayın."
+- 17-19 sn: Bulut denizinin üstüne çıkış, sucuk %94.
 - 19-22 sn: Patlama, yanımızdan geçen kor taşlar. "Hava durumu: parçalı taşlı."
-- 22-25 sn: Taş çarpar, kamera taklalar atarak düşer. "Garanti kapsamı dışı."
-- 25-28 sn: Öndeki drone geri döner, pişmiş sucuğu yerdeki kameranın önüne sarkıtır.
+- 22-25 sn: Taş çarpar, kamera taklalar atarak düşer. "Garanti kapsamı dışı." Sucuk %99.
+- 25-29 sn: Öndeki drone geri döner, pişmiş sucuğu yerdeki kameranın önüne sarkıtır. Fırın zili çalar, sinyal kopar, görüntü donar.
 
 ## Ekrandaki yazılar
 - İlk 3 saniye: İki drone'la yanardağa daldık / Lavda sucuk pişer mi?
