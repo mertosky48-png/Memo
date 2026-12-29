@@ -21,4 +21,4 @@
 19. Nükleer reaktör nasıl elektrik üretir?
 20. Uçağın motoru havada durursa ne olur? (Piaggio P.180)
 21. Kar fırtınası: sürücüsü nerede? (28 saniyelik gerçekçi kısa film, 29 Aralık 22.00 Instagram için zamanlandı)
-22. Köye elektrik geliyor: 3. sigortayı bekle (28 saniyelik gerçekçi kısa film)
+22. Köye elektrik geliyor: 3. sigortayı bekle (27 saniyelik gerçekçi kısa film)
