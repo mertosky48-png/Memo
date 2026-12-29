@@ -29,3 +29,6 @@ Sürücüsü nerede? (Blender kısa film)
 
 ## Paylaşım notu
 Instagram gerçekçi dijital görüntüde etiket ister. Picsart ile paylaşımda bu ayar yok; "Yapay zekâ bilgisi" etiketi Instagram uygulamasından açılır.
+
+## Yayın
+29 Aralık 2026 Salı 22.00, Instagram: zamanlandı
