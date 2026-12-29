@@ -29,3 +29,6 @@ Bütün köy karanlıkta, 3. sigortayı bekle (Blender kısa film)
 
 ## Paylaşım notu
 Instagram gerçekçi dijital görüntüde etiket ister. Picsart ile paylaşımda bu ayar yok; "Yapay zekâ bilgisi" etiketi Instagram uygulamasından açılır.
+
+## Yayın
+30 Aralık 2026 Çarşamba 22.00, Instagram: zamanlandı
