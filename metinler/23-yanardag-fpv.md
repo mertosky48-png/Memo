@@ -14,7 +14,8 @@
 
 ## Ekrandaki yazılar
 - İlk 3 saniye: İki drone'la yanardağa daldık / Lavda sucuk pişer mi?
-- Solda sayaç: hız, lava uzaklık, sucuk yüzdesi
+- İlk 3 saniye sucuk çerçeve içinde: SUCUK %0
+- Sonra sol üstte sayaç: hız, lava uzaklık, sucuk yüzdesi (sucuğun üstünü hiç kapatmaz)
 - Son: Bir drone gitti ama sucuk pişti! / Ekmek kimden?
 
 ## Instagram açıklaması
