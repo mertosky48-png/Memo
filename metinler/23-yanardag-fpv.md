@@ -29,3 +29,6 @@ Bu görüntü gerçek değil. Yanardağ, drone'lar, lav, sucuk: hepsi Blender ve
 
 ## Paylaşım notu
 Videonun müziğe yer bırakan sürümü de var (videolar/23-yanardag-fpv-muzik.mp4). Müziği sahibi Instagram uygulamasında ekler; "Yapay zekâ bilgisi" etiketi de orada açılır.
+
+## Yayın
+1 Ocak 2027 Cuma 22.00, Instagram: zamanlandı (tam sesli sürüm)
