@@ -23,3 +23,17 @@
 21. Kar fırtınası: sürücüsü nerede? (28 saniyelik gerçekçi kısa film, 29 Aralık 22.00 Instagram için zamanlandı)
 22. Köye elektrik geliyor: 3. sigortayı bekle (27 saniyelik gerçekçi kısa film, 30 Aralık 22.00 Instagram için zamanlandı)
 23. Lavda sucuk pişer mi? Yanardağa FPV dalışı (29 saniyelik gerçekçi ve komik kısa film, yalnız Instagram; 1 Ocak 22.00 Instagram için zamanlandı)
+24. Uzayda çay içilir mi? (29 saniyelik gerçekçi ve komik kısa film; hazır, onay bekliyor)
+25. Drone simit kaçırdı, martı bırakmadı (29 saniyelik gerçekçi ve komik kısa film; hazır, onay bekliyor)
+26. BMW mi, Porsche mi? Kazananı kimse beklemiyordu (29 saniyelik gerçekçi ve komik kısa film; hazır, onay bekliyor)
+27. Giden trene kaçak bindik (29 saniyelik gerçekçi ve komik kısa film; hazır, onay bekliyor)
+
+## Sıradaki film fikirleri (30 Aralık 2026)
+- TIR TIR'ı sollarsa kaç mevsim sürer? Sollama sürerken kış, bahar, yaz geçer.
+- Arabayı yıkadım, bulut peşimi bırakmıyor. Küçük bir bulut arabayı şehir boyunca kovalar.
+- Kardan adam şehre sağ varır mı? Kaputta dağdan inen kardan adam trafikte erir. (kışın çıkmalı)
+- Pil yüzde 1, kargo yetişir mi? Fırtınayı aşan kargo drone'unun kutusundan yedek pil çıkar.
+- Korna yeşil ışıktan hızlı mı? Ağır çekimde korna sesi arabaları sallar.
+- Drone yağmurda taksi bulabilir mi? Üç taksi "kısa mesafe" deyip geçer.
+- Kalkan feribota son araba yetişir mi? Meğer feribot kalkmıyor, yanaşıyormuş.
+- Navigasyon "kestirme" dedi, inandık. Tarladan, dereden, keçi yolundan geçer.

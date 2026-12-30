@@ -22,6 +22,7 @@ Yazılmayacaklar: fiyat, teslim süresi, müşteri sayısı (sahibi vermedikçe)
 - Gerçek hayat görünümü istenince: Adobe Stock'un ücretsiz bölümünden gerçek çekim ve kendi drone görüntüsü. Temsilî sahne ekranda yazılır.
 - Seslendirici "ok" kelimesini "okey" okuyor. Seslendirme metnine "okk" yazılır, kayıt dinletilerek kontrol edilir.
 - Yapay zekâ kullanımı açıklamada yazılır.
+- Gerçekçi filmlerde Instagram'ın yapay zekâ etiketi de açılır. 2 Aralık 2026'dan beri etiketsizler takip etmeyenlere önerilmiyor. Etiket, uygulamada paylaşmadan önceki son ekranda; Picsart ile zamanlanınca konamıyor.
 
 ## Paylaşım
 - Önce hesap sahibi izler. Onay gelmeden paylaşım ya da zamanlama yok.
